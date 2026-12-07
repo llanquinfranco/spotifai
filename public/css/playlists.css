@@ -1,0 +1,374 @@
+.reproductor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    width: 80px;
+    height: 40px;
+    background-color: #aaaaaa;
+    border-radius: 100px;
+    margin: 20px;
+}
+
+.reproductor .reproducir button {
+    opacity: 1;
+    width: 24px;
+    height: 24px;
+    border-radius: 30px;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.reproducir {
+    width: 30px;
+    margin-left: 2px;
+    padding-left: 4px;
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.reproductor .reproducir button .botonReproducir {
+    position: relative;
+    margin-top: 4px;
+    opacity: 0.4;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.reproducir:hover {
+    background-color: #c0c0c0;
+}
+
+.reproductor .silenciar button {
+    opacity: 1;
+    width: 24px;
+    height: 24px;
+    border-radius: 30px;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.silenciar {
+    width: 30px;
+    padding-left: 4px;
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.reproductor .silenciar button .botonSilenciar {
+    position: relative;
+    opacity: 0.4;
+    margin-top: 4px;
+    margin-left: -2px;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.silenciar:hover {
+    background-color: #c0c0c0;
+}
+
+.barraPlaylist {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    margin: auto;
+    margin-top: 40px;
+    padding: 12px 12px;
+    width: 1000px;
+    height: 80px;
+    border-radius: 15px;
+    background-image: linear-gradient(#666, #555);
+    transition: background-image 0.3s ease;
+}
+
+.barraPlaylist:hover {
+    background-image: linear-gradient(#666, #777);
+}
+
+.barraPlaylist:has(.botonDesplegar)+.canciones {
+    display: grid;
+    overflow: hidden;
+    max-height: 0px;
+    transition: max-height 1s ease;
+}
+
+.barraPlaylist img {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+}
+
+.barraPlaylist h3 {
+    min-width: 40%;
+    margin-left: 20px;
+}
+
+.barraPlaylist span {
+    flex-grow: 1;
+    max-width: 40%;
+    font-size: 12px;
+    margin-right: auto;
+    color: #a7a7a7;
+}
+
+.infoExtra {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 800px;
+    height: 40px;
+}
+
+.columnasCancion {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    align-content: flex-start;
+    margin: auto;
+    margin-top: 30px;
+    width: 800px;
+    height: 180px;
+    gap: 0;
+    border-radius: 15px;
+    background: #babbba;
+    transition: height 0.5s ease;
+}
+
+.cancion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 12px 12px;
+    width: 800px;
+    height: 80px;
+    border-radius: 15px;
+}
+
+.cancion img {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+}
+
+.imagenfalsa {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    background: linear-gradient(#000 60%, #22a800);
+}
+
+.cancion audio {
+    opacity: 0.2;
+    z-index: 2;
+    width: 10%;
+}
+
+.cancion h3 {
+    margin-left: 20px;
+}
+
+.cancion h5 {
+    margin-left: auto;
+}
+
+.cancion svg {
+    margin-left: 4px;
+}
+
+.cancion label progress {
+    width: 370px;
+}
+
+.cancion .infoCancion {
+    display: flex;
+    text-align: start;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-right: auto;
+    flex: 900 1 auto;
+    width: 500px;
+}
+
+.cancion .infoCancion h3 {
+    margin-top: 5px;
+    margin: 2px;
+    margin-left: 10px;
+    padding: 2px;
+    color: #111;
+
+}
+
+.cancion .infoCancion h5 {
+    margin-top: 5px;
+    margin: 2px;
+    margin-right: 10px;
+    margin-left: 10px;
+    padding: 2px;
+    color: #222121d8
+}
+
+.cancion .infoCancionEX {
+    display: flex;
+    align-items: center;
+}
+
+.cancion .botonDesplegar {
+    margin-left: 15px;
+}
+
+.cancion .botonDesplegar input {
+    margin-right: auto;
+}
+
+/*estilos info del desplegable de cancion */
+.cancion:has(.botonDesplegar)+.infoExtra {
+    display: flex;
+    overflow: hidden;
+    height: 0px;
+    margin-left: 10px;
+    transition: height 0.5s ease;
+}
+
+.cancion:has(.botonDesplegar input:checked)+.infoExtra {
+    height: 120px;
+}
+
+.cancion:has(.botonDesplegar input:not(:checked))+.infoExtra {
+    height: 0px;
+}
+
+.columnasCancion:has(.cancion > .botonDesplegar input:checked) {
+    height: 180px;
+}
+
+.columnasCancion:has(.cancion > .botonDesplegar input:not(:checked)) {
+    height: 80px;
+}
+
+/*orden en el desplegable de cancion*/
+.infoExtra {
+    display: flex;
+    text-align: start;
+    flex-direction: grid;
+    align-items: center;
+    justify-content: flex-start;
+    align-content: stretch;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.infoExtra h3,
+h4 {
+    margin: 0px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+    width: 400px;
+}
+
+.infoExtra label {
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.infoExtra meter {
+    margin-left: 30px;
+    width: 300px;
+    height: 30px;
+    border-radius: 30px;
+}
+
+meter::-moz-meter-bar {
+    /* para que no se vea tan feo en firefox juaaa */
+    border-radius: 30px;
+    background: #107c10;
+}
+
+.botonDesplegar {
+    position: relative;
+    background-color: transparent;
+    border-radius: 100px;
+    transition: background-color 0.3s ease;
+}
+
+.barraPlaylist .botonDesplegar label input[type=checkbox] {
+    opacity: 0;
+    position: absolute;
+    width: 1000px;
+    height: 80px;
+    left: -955px;
+    top: -23px;
+    border-radius: 100px;
+    /* clip-path: circle(47% at 50% 50%); */
+}
+
+.cancion .botonDesplegar label input[type=checkbox] {
+    opacity: 0;
+    position: absolute;
+    width: 50px;
+    height: 80px;
+    left: -20px;
+    top: -23px;
+    border-radius: 100px;
+    z-index: 1;
+    /* clip-path: circle(47% at 50% 50%); */
+}
+
+.botonDesplegar label input[type=checkbox]+svg {
+    transition-duration: 0.2s;
+    transition-property: transform;
+    transform: rotate(270deg);
+}
+
+.botonDesplegar label input[type=checkbox]:checked+svg {
+    transition-duration: 0.2s;
+    transition-property: transform;
+    transform: rotate(360deg);
+}
+
+.botonDesplegar:hover {
+    background-color: #999;
+}
+
+.botonDesplegar:active {
+    background-color: #FFF;
+}
+
+.botonDesplegar svg {
+    padding: 4px 6px 4px 6px;
+    margin-top: 4px;
+    margin-left: 3px;
+}
+
+#contenedorBoton {
+    display: flex;
+    justify-content: center;
+}
+
+#botonCargar {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    position: center;
+    font-family: 'Montserrat', sans-serif;
+    background-color: rgb(24, 24, 24);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 15px;
+    border: 2px, solid, rgb(127, 127, 127);
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+}
+
+#botonCargar:hover {
+    background-color: #555;
+}
