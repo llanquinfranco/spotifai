@@ -40,7 +40,7 @@ function Navbar() {
                     </ul>
                 </nav>
 
-                <div className="navbar-cuenta">
+                <div id="header-cuenta">
                     {currentUser && currentUser.rol === "admin" ? (
                         <>
                             <Link to="/admin/crear-playlist">
@@ -52,6 +52,7 @@ function Navbar() {
                         </>
                     ) : (
                         <Link to="/login">
+                            <img src="/icons/user.svg" alt="Cuenta de usuario" />
                             Iniciar sesión
                         </Link>
                     )}
