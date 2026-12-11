@@ -53,9 +53,8 @@ export const AuthProvider = ({ children }) => {
             throw new Error(data.message || "No se pudo iniciar sesión");
         }
         localStorage.setItem("authToken", data.token);
-        const decodedUser = jwtDecode(data.token);
         setToken(data.token);
-        setCurrentUser(decodedUser);
+        setCurrentUser(data.user);
     }
 
     const logout = () => {

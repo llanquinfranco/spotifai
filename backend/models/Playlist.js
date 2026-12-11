@@ -26,12 +26,12 @@ const trackSchema = new mongoose.Schema(
             trim: true,
             default: "",
         },
-        urlSpotify: {
+        cancionSpotifyUrl: {
             type: String,
             trim: true,
             default: "",
         },
-        urlPreview: {
+        previewUrl: {
             type: String,
             trim: true,
             default: null,
@@ -42,7 +42,6 @@ const trackSchema = new mongoose.Schema(
 
 const playlistSchema = new mongoose.Schema(
     {
-        idJsonOrigen: Number,
         idPlaylistSpotify: {
             type: String,
             trim: true,
@@ -63,12 +62,12 @@ const playlistSchema = new mongoose.Schema(
             trim: true,
             default: "",
         },
-        imagenUrl: {
+        imagenPlaylistUrl: {
             type: String,
             trim: true,
             default: "",
         },
-        urlSpotify: {
+        playlistSpotifyUrl: {
             type: String,
             trim: true,
             default: "",

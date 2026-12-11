@@ -35,35 +35,36 @@ const getPlaylistById = asyncHandler(async (req, res) => {
  *  @access  Privado (JWT)
  */
 const createPlaylist = asyncHandler(async (req, res) => {
-    const { nombre, descripcion, categoria, urlSpotify } = req.body;
+    const { nombre, descripcion, categoria, imagenPlaylistUrl, playlistSpotifyUrl, canciones, idJsonOrigen } = req.body;
 
     // Validación preventiva antes de persistir
     if (typeof nombre !== "string" || !nombre.trim()) {
         return res.status(400).json({ message: "El nombre es obligatorio" });
     }
 
-    if (typeof urlSpotify !== "string" || !urlSpotify.trim()) {
+    if (typeof playlistSpotifyUrl !== "string" || !playlistSpotifyUrl.trim()) {
         return res.status(400).json({ message: "La URL de Spotify es obligatoria" });
     }
 
-    /* 
-    const spotifyPlaylistId = extractSpotifyPlaylistId(spotifyUrl);
-    if (!spotifyPlaylistId) {
-        return res.status(400).json({ message: "La URL/ID de playlist no es válida" });
+    const urlLimpia = playlistSpotifyUrl.trim();
+    const idPlaylistSpotify = urlLimpia ? extraerIdPlaylist(urlLimpia) : "";
+    if (idPlaylistSpotify === null) {
+        return res.status(400).json({ message: "La URL de Spotify no es válida" });
     }
 
-    // Servicio a implementar: consulta Spotify o resuelve un JSON conocido.
-    const snapshot = await playlistDataService.resolve(spotifyPlaylistId);
-    */
+    const cancionesValidadas = normalizarCanciones(canciones);
+    if (cancionesValidadas.error) {
+        return res.status(400).json({ message: cancionesValidadas.error });
+    }
 
     const nuevaPlaylist = await Playlist.create({
         idPlaylistSpotify,
         nombre: nombre.trim(),
         descripcion: descripcion.trim(),
         categoria: categoria.trim(),
-        urlSpotify: `https://open.spotify.com/playlist/${idPlaylistSpotify}`,
-        imagenUrl: datosSpotify.imagenUrl ?? "",
-        canciones: datosSpotify.canciones,
+        imagenPlaylistUrl: imagenPlaylistUrl.trim(),
+        playlistSpotifyUrl: urlLimpia,
+        canciones: cancionesValidadas.canciones,
     });
     res.status(201).json(nuevaPlaylist);
 });
@@ -78,11 +79,29 @@ const updatePlaylist = asyncHandler(async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(400).json({ message: "El ID proporcionado no tiene un formato válido" });
     }
-    const productoActualizado = await Product.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
-    if (!productoActualizado) {
-        return res.status(404).json({ message: "Producto no encontrado para actualizar" });
+    const playlistActulizada = await Playlist.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
+    if (!playlistActulizada) {
+        return res.status(404).json({ message: "Playlist no encontrado para actualizar" });
     }
-    res.json(productoActualizado);
+    res.status(200).json(playlistActulizada);
+});
+
+/**
+ *  @route   DELETE /api/playlists/:id
+ *  @desc    Eliminar una playlist por ID
+ *  @access  Privado (JWT)
+ */
+const deletePlaylist = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ message: "El ID proporcionado no tiene un formato válido" });
+    }
+
+    const playlistEliminada = await Playlist.findByIdAndDelete(id);
+    if (!playlistEliminada) {
+        return res.status(404).json({ message: "Playlist no encontrada para eliminar" });
+    }
+    res.status(200).json({ message: "Playlist eliminada correctamente" });
 });
 
 module.exports = {
@@ -90,4 +109,5 @@ module.exports = {
     getPlaylistById,
     createPlaylist,
     updatePlaylist,
+    deletePlaylist,
 };
