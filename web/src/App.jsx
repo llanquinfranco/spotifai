@@ -4,7 +4,8 @@ import Navbar from "./components/Navbar";
 import HomePage from "./pages/HomePage";
 import PlaylistsPage from "./pages/PlaylistsPage";
 import PlaylistDetailPage from "./pages/PlaylistDetailPage";
-import ContactFaqPage from "./pages/ContactFaqPage";
+import FaqPage from "./pages/FaqPage";
+import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";
 import CreatePlaylistPage from "./pages/CreatePlaylistPage";
 import EditPlaylistPage from "./pages/EditPlaylistPage";
@@ -30,7 +31,9 @@ function App() {
 
                     <Route path="/playlists/:id" element={<PlaylistDetailPage />} />
                     
-                    <Route path="/contacto" element={<ContactFaqPage />} />
+                    <Route path="/faq" element={<FaqPage />} />
+                    
+                    <Route path="/contacto" element={<ContactPage />} />
                     
                     <Route path="/login" element={<LoginPage />} />
                     

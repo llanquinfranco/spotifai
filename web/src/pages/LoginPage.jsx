@@ -27,7 +27,7 @@ function LoginPage() {
     };
     
     return (
-        <section id="contenedor-usuario">
+        <section id="contenedor-login">
             <h2>Iniciar sesión</h2>
             <p>Ingresá como administrador a SpotiFAI</p>
 

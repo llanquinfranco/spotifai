@@ -33,6 +33,11 @@ function Navbar() {
                             </Link>
                         </li>
                         <li>
+                            <Link to={"/faq"} className={location.pathname === "/faq" ? "active" : ""}>
+                                FAQ
+                            </Link>
+                        </li>
+                        <li>
                             <Link to={"/contacto"} className={location.pathname === "/contacto" ? "active" : ""}>
                                 Contacto
                             </Link>
