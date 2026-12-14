@@ -1,6 +1,15 @@
 const asyncHandler = require("express-async-handler");
 const mongoose = require("mongoose");
 const Playlist = require("../models/Playlist");
+const {
+    extraerIdPlaylist,
+    resolverPlaylistSpotify,
+} = require("../services/spotifyPlaylistService");
+
+const parsePositiveInteger = (value, fallback) => {
+    const parsed = Number(value);
+    return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback;
+};
 
 /**
  *  @route   GET /api/playlists
@@ -8,8 +17,28 @@ const Playlist = require("../models/Playlist");
  *  @access  Público
  */
 const getPlaylists = asyncHandler(async (req, res) => {
-    const playlists = await Playlist.find().sort({ createdAt: -1 });
-    res.status(200).json(playlists);
+    const page = parsePositiveInteger(req.query.page, 1);
+    const limit = Math.min(parsePositiveInteger(req.query.limit, 3), 50);
+    const skip = (page - 1) * limit;
+
+    const [playlists, total] = await Promise.all([
+        Playlist.find()
+            .select("-canciones")
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit),
+        Playlist.countDocuments(),
+    ]);
+    
+    const totalPages = Math.ceil(total / limit);
+    res.status(200).json({
+        playlists,
+        page,
+        limit,
+        total,
+        totalPages,
+        hasMore: page < totalPages,
+    });
 });
 
 /**
@@ -35,7 +64,7 @@ const getPlaylistById = asyncHandler(async (req, res) => {
  *  @access  Privado (JWT)
  */
 const createPlaylist = asyncHandler(async (req, res) => {
-    const { nombre, descripcion, categoria, imagenPlaylistUrl, playlistSpotifyUrl, canciones, idJsonOrigen } = req.body;
+    const { nombre, descripcion, categoria, playlistSpotifyUrl } = req.body;
 
     // Validación preventiva antes de persistir
     if (typeof nombre !== "string" || !nombre.trim()) {
@@ -45,26 +74,30 @@ const createPlaylist = asyncHandler(async (req, res) => {
     if (typeof playlistSpotifyUrl !== "string" || !playlistSpotifyUrl.trim()) {
         return res.status(400).json({ message: "La URL de Spotify es obligatoria" });
     }
-
-    const urlLimpia = playlistSpotifyUrl.trim();
-    const idPlaylistSpotify = urlLimpia ? extraerIdPlaylist(urlLimpia) : "";
-    if (idPlaylistSpotify === null) {
-        return res.status(400).json({ message: "La URL de Spotify no es válida" });
+    
+    if (descripcion !== undefined && typeof descripcion !== "string") {
+        return res.status(400).json({ message: "La descripción debe ser texto." });
+    }
+    if (categoria !== undefined && typeof categoria !== "string") {
+        return res.status(400).json({ message: "La categoría debe ser texto." });
+    }
+    
+    const idPlaylistSpotify = extraerIdPlaylist(playlistSpotifyUrl);
+    if (!idPlaylistSpotify) {
+        return res.status(400).json({ message: "Ingresá una URL válida de una playlist de Spotify." });
     }
 
-    const cancionesValidadas = normalizarCanciones(canciones);
-    if (cancionesValidadas.error) {
-        return res.status(400).json({ message: cancionesValidadas.error });
+    const existente = await Playlist.findOne({ idPlaylistSpotify });
+    if (existente) {
+        return res.status(409).json({ message: "Esa playlist de Spotify ya está cargada." });
     }
 
+    const datosSpotify = await resolverPlaylistSpotify(idPlaylistSpotify);
     const nuevaPlaylist = await Playlist.create({
-        idPlaylistSpotify,
+        ...datosSpotify,
         nombre: nombre.trim(),
-        descripcion: descripcion.trim(),
-        categoria: categoria.trim(),
-        imagenPlaylistUrl: imagenPlaylistUrl.trim(),
-        playlistSpotifyUrl: urlLimpia,
-        canciones: cancionesValidadas.canciones,
+        descripcion: descripcion?.trim() || datosSpotify.descripcion,
+        categoria: categoria?.trim() || "",
     });
     res.status(201).json(nuevaPlaylist);
 });

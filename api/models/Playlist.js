@@ -36,12 +36,31 @@ const trackSchema = new mongoose.Schema(
             trim: true,
             default: null,
         },
+        fechaLanzamiento: {
+            type: String,
+            trim: true,
+            default: "",
+        },
+        esExplicita: {
+            type: Boolean,
+            default: false,
+        },
+        popularidad: {
+            type: Number,
+            min: 0,
+            max: 100,
+            default: null,
+        },
     },
     { _id: false },
 );
 
 const playlistSchema = new mongoose.Schema(
     {
+        idJsonOrigen: { 
+            type: Number, 
+            default: null,
+        },
         idPlaylistSpotify: {
             type: String,
             trim: true,
