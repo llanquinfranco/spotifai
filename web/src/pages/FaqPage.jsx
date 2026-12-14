@@ -2,17 +2,34 @@ import { useState } from "react";
 
 const faqs = [
     {
-        pregunta: "¿La plataforma es gratuita?",
+        pregunta: "¿Qué es SpotiFAI y cómo funciona?",
         respuesta:
-            "Sí, nuestra plataforma es completamente gratuita. Puedes descubrir un sinfín de playlists, lo que garantiza que nunca te quedes sin música. Queremos que toda la comunidad amante de la música disfrute de la experiencia sin restricciones, por lo que no ofrecemos una versión premium. Explora, guarda y comparte tus playlists favoritas sin costo alguno y sumérgete en un mundo musical sin límites.",
+            "SpotiFAI es una plataforma web pensada para descubrir playlists curadas por género, estado de ánimo o actividad. Podés explorar el catálogo completo, entrar al detalle de cada lista para revisar sus canciones, artistas y álbumes, y abrirlas directamente en Spotify.",
+    },
+    {
+        pregunta: "¿La plataforma es gratuita o necesito crear una cuenta?",
+        respuesta:
+            "El acceso al catálogo es completamente gratuito y público: no necesitás iniciar sesión ni suscribirte a ningún plan para navegar por las playlists o ver sus canciones. El inicio de sesión está reservado únicamente para la administración y actualización del catálogo.",
+    },
+    {
+        pregunta: "¿Puedo escuchar las canciones completas desde SpotiFAI?",
+        respuesta:
+            "Dentro de la vista de detalle podés reproducir fragmentos de vista previa (previews) en las canciones que los tengan disponibles. Si un tema no cuenta con preview en Spotify o querés escucharlo completo, tenés el enlace directo para abrir la canción o la playlist entera en Spotify.",
     },
     {
         pregunta: "¿Hay playlists para diferentes estados de ánimo y actividades?",
-        respuesta: "Sí, tenemos una variedad de playlists curadas para diferentes estados de ánimo y actividades. Desde playlists para relajarte hasta listas de reproducción para entrenar, encontrarás algo para cada ocasión.",
+        respuesta:
+            "Sí, contamos con una selección variada de playlists organizadas por estilos, momentos del día y actividades. Desde listas tranquilas para concentrarte o relajarte hasta selecciones con más energía para entrenar, vas a encontrar opciones para cada ocasión.",
     },
     {
-        pregunta: "¿Cómo puedo reportar un problema o dar feedback sobre la plataforma?",
-        respuesta: 'Puedes reportar problemas o dar feedback a través de nuestro formulario de contacto en la sección "Contacto"',
+        pregunta: "¿Quién carga y actualiza las playlists del catálogo?",
+        respuesta:
+            "El catálogo es gestionado por el equipo administrador de SpotiFAI, que se encarga de incorporar nuevas listas, actualizar su información y mantener el contenido organizado para que siempre encuentres recomendaciones listas para escuchar.",
+    },
+    {
+        pregunta: "¿Cómo puedo reportar un problema o enviar una sugerencia?",
+        respuesta:
+            'Si encontraste algún inconveniente en la página, querés sugerir una playlist o dejarnos tu opinión, podés escribirnos directamente a través del formulario disponible en la sección "Contacto". Tu mensaje queda registrado para que podamos revisarlo a la brevedad.',
     },
 ];
 
@@ -45,7 +62,6 @@ function FaqPage() {
                     </div>
                 );
             })}
-
         </section>
     );
 }

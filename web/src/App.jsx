@@ -11,6 +11,7 @@ import CreatePlaylistPage from "./pages/CreatePlaylistPage";
 import EditPlaylistPage from "./pages/EditPlaylistPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Footer from "./components/Footer";
 
 function App() {
     
@@ -59,7 +60,7 @@ function App() {
                 </Routes>
             </main>
             
-            
+            <Footer/>
             
             
         </>

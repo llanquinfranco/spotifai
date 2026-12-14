@@ -6,27 +6,33 @@
 
 :root {
     /* --- Colores de marca y acento --- */
-    --color-primary: #1DB954;        /* Verde principal (botones de Play, CTA) */
-    --color-primary-hover: #1ED760;  /* Verde brillante para hover */
+    --color-primary: #1db954; /* Verde principal (botones de Play, CTA) */
+    --color-primary-hover: #1ed760; /* Verde brillante para hover */
 
     /* --- Fondos y superficies --- */
-    --color-background: #121212;     /* Fondo general de la app */
-    --color-surface: #181818;        /* Tarjetas, barras laterales */
+    --color-background: #121212; /* Fondo general de la app */
+    --color-surface: #181818; /* Tarjetas, barras laterales */
     --color-surface-elevated: #282828; /* Tarjetas en hover o modales */
-    --color-header: #000000;         /* Barra superior o reproductor inferior */
+    --color-header: #000000; /* Barra superior o reproductor inferior */
 
     /* --- Botones y bordes --- */
-    --color-button: #2A2A2A;
-    --color-button-hover: #3E3E3E;
+    --color-button: #2a2a2a;
+    --color-button-hover: #3e3e3e;
     --color-border: #282828;
 
     /* --- Textos --- */
-    --color-text-main: #FFFFFF;      /* Títulos y texto principal */
-    --color-text-muted: #B3B3B3;     /* Artistas, subtítulos, metadatos */
+    --color-text-main: #ffffff; /* Títulos y texto principal */
+    --color-text-muted: #b3b3b3; /* Artistas, subtítulos, metadatos */
 
     /* --- Tipografía --- */
     --font-title: "DM Sans", system-ui, sans-serif;
     --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* ==========================================================================
@@ -83,7 +89,8 @@ ul {
     list-style: none;
 }
 
-a, button {
+a,
+button {
     font-family: var(--font-body);
     text-decoration: none;
     color: inherit;
@@ -140,7 +147,9 @@ a, button {
     font-family: var(--font-body);
     font-size: 1rem;
     box-sizing: border-box;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
 }
 
 .formulario-base input:focus,
@@ -207,12 +216,13 @@ button.boton-primario:disabled:hover {
         padding: 50px 20px;
         font-size: 1.6rem;
     }
-    
 }
 
 /* ==========================================================================
    LAYOUT / ESTRUCTURA
    ========================================================================== */
+
+/* --- Navbar (Navbar.jsx) --- */
 
 header {
     position: sticky;
@@ -309,45 +319,34 @@ header {
     transform: scale(1.02);
 }
 
+/* --- Footer (Footer.jsx) --- */
 
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 24px 20px;
+    margin-top: auto;
+    background-color: var(--color-header);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
 
+footer p {
+    color: var(--color-text-main);
+    font-weight: 600;
+}
 
-
-
-
-
-
-
+footer small {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
 
 /* ==========================================================================
    VISTAS ESPECIFICAS
    ========================================================================== */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* --- FAQ (FaqPage.jsx) --- */
 
@@ -413,12 +412,13 @@ header {
     color: var(--color-text-muted);
 }
 
-
 /* --- Contacto (ContactPage.jsx) --- */
 /* --- Login (LoginPage.jsx) --- */
 /* --- 404 (NotFoundPage.jsx) --- */
 
-#contenedor-contacto, #contenedor-login, #contenedor-404 {
+#contenedor-contacto,
+#contenedor-login,
+#contenedor-404 {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -440,4 +440,3 @@ header {
 #contenedor-404 h2 {
     margin: 30px auto 40px;
 }
-
