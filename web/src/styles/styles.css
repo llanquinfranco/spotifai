@@ -373,7 +373,30 @@ footer small {
 /* --- Inicio (HomePage.jsx) --- */
 
 
-
+#hero-banner {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    aspect-ratio: 3 / 1; /* se ajusta a la proporción 9x3 del mosaico */
+    min-height: 340px;
+    background-color: var(--color-background);
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.88) 0%,
+            rgba(0, 0, 0, 0.65) 45%,
+            rgba(0, 0, 0, 0.25) 100%
+        ),
+        url("/img/hero-banner.webp") !important;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 24px 8%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
 
 
 

@@ -15,8 +15,8 @@ function HomePage() {
                         Nuestras playlists
                     </Link>
                 </div>
-                <div className="imagen">
-                    <img src="/img/ImagenPortada.png" alt="Logo SpotiFAI" />
+                <div id="hero-banner">
+                    
                 </div>
             </div>
         
