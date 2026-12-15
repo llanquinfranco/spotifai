@@ -28,7 +28,7 @@ function LoginPage() {
     
     return (
         <section id="contenedor-login">
-            <h2>Iniciar sesión</h2>
+            <h1>Iniciar sesión</h1>
             <p>Ingresá como administrador a SpotiFAI</p>
 
             <form className="formulario-base" onSubmit={handleSubmit}>

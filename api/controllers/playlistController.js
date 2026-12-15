@@ -42,6 +42,27 @@ const getPlaylists = asyncHandler(async (req, res) => {
 });
 
 /**
+ *  @route   GET /api/playlists/random
+ *  @desc    Obtener detalle de una playlist random
+ *  @access  Público
+ */
+const getRandomPlaylist = asyncHandler(async (req, res) => {
+    const [playlist] = await Playlist.aggregate([
+        { $sample: { size: 1 } },
+        {
+            $addFields: {
+                cantidadCanciones: { $size: { $ifNull: ["$canciones", []] } },
+            },
+        },
+        { $project: { canciones: 0 } },
+    ]);
+    if (!playlist) {
+        return res.status(404).json({ message: "No hay playlists disponibles" });
+    }
+    res.status(200).json(playlist);
+});
+
+/**
  *  @route   GET /api/playlists/:id
  *  @desc    Obtener detalle de una playlist por ID
  *  @access  Público
@@ -139,6 +160,7 @@ const deletePlaylist = asyncHandler(async (req, res) => {
 
 module.exports = {
     getPlaylists,
+    getRandomPlaylist,
     getPlaylistById,
     createPlaylist,
     updatePlaylist,

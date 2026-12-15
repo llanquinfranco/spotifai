@@ -42,7 +42,7 @@ function FaqPage() {
 
     return (
         <section id="contenedor-faq">
-            <h2>Preguntas Frecuentes</h2>
+            <h1>Preguntas Frecuentes</h1>
 
             {faqs.map((item, index) => {
                 const estaActiva = abiertaIndex === index;
@@ -50,7 +50,7 @@ function FaqPage() {
                 return (
                     <div key={item.pregunta} className={`faq ${estaActiva ? "active" : ""}`}>
                         <div className="pregunta" onClick={() => handleToggle(index)}>
-                            <h3>{item.pregunta}</h3>
+                            <h2>{item.pregunta}</h2>
                             <img src="icons/down-chevron.svg" alt="Down Chevron" />
                         </div>
 

@@ -36,17 +36,11 @@
 }
 
 /* ==========================================================================
-   GLOBALES (MOTOR RESPONSIVE REM)
+   GLOBALES
    ========================================================================== */
 
 html {
-    font-size: 11pt;
-}
-
-@media (min-width: 768px) {
-    html {
-        font-size: 12pt;
-    }
+    font-size: 12pt;
 }
 
 body {
@@ -372,14 +366,13 @@ footer small {
 
 /* --- Inicio (HomePage.jsx) --- */
 
-
 #hero-banner {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
     overflow: hidden;
-    aspect-ratio: 3 / 1; /* se ajusta a la proporción 9x3 del mosaico */
-    min-height: 340px;
+    aspect-ratio: 3 / 1;
+    min-height: 300px;
     background-color: var(--color-background);
     background-image:
         linear-gradient(
@@ -398,11 +391,168 @@ footer small {
     align-items: center;
 }
 
+.hero-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 700px;
+}
 
+.hero-contenido h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
 
+.hero-contenido p {
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin-bottom: 35px;
+}
 
+.hero-contenido .boton-primario {
+    align-self: flex-start;
+}
 
+#imagenes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 70%;
+    max-width: 1100px;
+    margin: 0 auto 48px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
 
+#imagenes h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 4px;
+    font-size: 1.6rem;
+}
+
+#imagenes div {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 16px;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+#imagenes img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+#imagenes p {
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+/* --- Playlist destacada (PlaylistFeaturedCard.jsx) --- */
+
+#playlist-destacada {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 70%;
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    padding: 36px 20px;
+    box-sizing: border-box;
+}
+
+#cabecera-destacada,
+#contenedor-destacada {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#cabecera-destacada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+#cabecera-destacada h2 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.tarjeta-playlist-destacada {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-playlist-destacada:hover {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-primary-hover);
+}
+
+.destacada-imagen {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.destacada-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.destacada-info h3 {
+    margin: 0;
+    line-height: 1.15;
+}
+
+.destacada-categoria {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+.destacada-descripcion {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.destacada-cantidad {
+    font-weight: 600;
+    margin: 2px 0 4px;
+}
+
+.destacada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
 
 /* --- Catálogo de Playlists (PlaylistsPage.jsx / PlaylistCard.jsx) --- */
 
@@ -464,7 +614,11 @@ footer small {
     padding-top: 10px;
 }
 
-
+.contenedor-playlists ~ button.boton-primario {
+    display: block;
+    width: fit-content;
+    margin: 28px auto 28px;
+}
 
 
 
@@ -727,7 +881,7 @@ footer small {
     user-select: none;
 }
 
-.pregunta h3 {
+.pregunta h2 {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 600;
