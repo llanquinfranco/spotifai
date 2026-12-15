@@ -104,8 +104,8 @@ button {
 
 .mensaje-estado {
     text-align: center;
-    padding: 30px 15px;
-    font-size: 1.3rem;
+    padding: 50px 20px;
+    font-size: 1.6rem;
     color: var(--color-text-muted);
     width: 100%;
 }
@@ -164,18 +164,16 @@ button {
     width: fit-content;
 }
 
-.boton-primario {
+.boton-primario,
+.boton-secundario {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 45px;
+    min-height: 45px;
     padding: 0 20px;
     text-align: center;
     text-decoration: none;
     box-sizing: border-box;
-    background-color: var(--color-primary);
-    color: var(--color-text-main);
-    border: 2px solid var(--color-primary-hover);
     border-radius: 35px;
     font-family: inherit;
     font-size: 0.9rem;
@@ -188,34 +186,58 @@ button {
     flex-shrink: 0;
 }
 
-.boton-primario:hover {
+.boton-primario:hover,
+.boton-secundario:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.boton-primario:disabled,
+.boton-primario:disabled:hover,
+.boton-secundario:disabled,
+.boton-secundario:disabled:hover {
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.boton-primario {
+    background-color: var(--color-primary);
+    color: var(--color-text-main);
+    border: 2px solid var(--color-primary-hover);
+}
+
+.boton-primario:hover,
+a.boton-primario:hover,
+button.boton-primario:hover {
     background-color: var(--color-background);
     color: var(--color-primary);
 }
 
-a.boton-primario:hover,
-button.boton-primario:hover {
-    background-color: var(--color-background);
-    color: var(--color-primary) !important;
-}
-
 button.boton-primario:disabled,
 button.boton-primario:disabled:hover {
-    background-color: #cccccc !important;
-    border-color: #cccccc !important;
-    color: #ffffff !important;
-    cursor: not-allowed;
-    transform: none !important;
-    box-shadow: none !important;
+    background-color: #cccccc;
+    border-color: #cccccc;
+    color: #ffffff;
 }
 
-@media (min-width: 768px) {
-    .mensaje-estado {
-        padding: 50px 20px;
-        font-size: 1.6rem;
-    }
+.boton-secundario {
+    background-color: var(--color-button);
+    color: var(--color-text-main);
+    border: 2px solid var(--color-button-hover);
+}
+
+.boton-secundario:hover,
+a.boton-secundario:hover,
+button.boton-secundario:hover {
+    background-color: var(--color-button-hover);
+    border-color: var(--color-text-muted);
+    color: var(--color-text-main);
+}
+
+button.boton-secundario:disabled,
+button.boton-secundario:disabled:hover {
+    opacity: 0.55;
 }
 
 /* ==========================================================================
@@ -347,6 +369,304 @@ footer small {
 /* ==========================================================================
    VISTAS ESPECIFICAS
    ========================================================================== */
+
+/* --- Inicio (HomePage.jsx) --- */
+
+
+
+
+
+
+
+
+
+
+/* --- Catálogo de Playlists (PlaylistsPage.jsx / PlaylistCard.jsx) --- */
+
+#titulo-catalogo {
+    text-align: center;
+    margin: 24px auto;
+}
+
+.contenedor-playlists {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    width: calc(100% - 48px);
+    margin: 0 auto 28px;
+    box-sizing: border-box;
+}
+
+.tarjeta-playlist {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 18px;
+    gap: 10px;
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.tarjeta-playlist:hover {
+    transform: translateY(-3px);
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-primary);
+}
+
+.tarjeta-playlist img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.tarjeta-playlist h1 {
+    font-size: 1.3rem;
+    margin: 4px 0 0;
+    line-height: 1.25;
+}
+
+.tarjeta-playlist p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+}
+
+#acciones-playlist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+
+
+
+
+
+/* --- Detalle de Playlist (PlaylistDetailPage.jsx / TrackCard.jsx) --- */
+
+#cabecera-detalle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    width: calc(100% - 48px);
+    margin: 20px auto 16px;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+.controles-admin,
+.alerta-eliminar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#contenedor-detalle {
+    max-width: 1200px;
+    width: calc(100% - 48px);
+    margin: 0 auto 48px;
+    box-sizing: border-box;
+}
+
+/* Cabecera estilo Spotify: portada a la izquierda, info y CTA a la derecha */
+#detalle-info {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+#detalle-info img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.detalle-info-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.categoria-detalle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+}
+
+.detalle-info-texto h1 {
+    margin: 0;
+    line-height: 1.15;
+}
+
+.descripcion-detalle {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.cantidad-canciones {
+    color: var(--color-text-main);
+    font-weight: 600;
+    margin: 2px 0 6px;
+}
+
+.detalle-info-texto .boton-primario {
+    margin-top: 6px;
+}
+
+#detalle-canciones h2 {
+    margin: 0 0 14px;
+}
+
+.contenedor-canciones {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tarjeta-cancion {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-cancion:hover {
+    background-color: var(--color-surface-elevated);
+}
+
+/* Fila en columnas: portada | título + E + artistas | acciones (2x2) */
+.fila-cancion {
+    display: grid;
+    grid-template-columns: 52px minmax(180px, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    min-height: 96px;
+    box-sizing: border-box;
+}
+
+.fila-cancion img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.info-cancion {
+    min-width: 0;
+}
+
+.info-cancion h3 {
+    font-size: 1rem;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subtitulo-cancion {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    min-width: 0;
+}
+
+.subtitulo-cancion p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.etiqueta-explicita {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-muted);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+}
+
+.acciones-cancion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(110px, auto));
+    gap: 8px;
+    justify-content: end;
+}
+
+.acciones-cancion .boton-secundario {
+    min-height: 34px;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 0.75rem;
+}
+
+.espacio-boton {
+    display: inline-block;
+    height: 34px;
+}
+
+.info-extra-cancion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 16px 12px 84px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+}
+
+.info-extra-cancion p {
+    margin: 0;
+}
+
+.info-extra-cancion > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* --- FAQ (FaqPage.jsx) --- */
 

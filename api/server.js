@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const mongoose = require("mongoose");
 const logger = require("./middlewares/logger");
 const { notFound, errorHandler } = require("./middlewares/errorHandler");
 const playlistRoutes = require("./routes/playlistRoutes");
@@ -42,7 +43,6 @@ app.get("/", (req, res) => {
 app.use(notFound);
 app.use(errorHandler);
 
-/* 
 const iniciarServidor = async () => {
     try {
         await mongoose.connect(process.env.MONGODB_URI);
@@ -56,7 +56,3 @@ const iniciarServidor = async () => {
 };
 
 iniciarServidor();
-*/
-app.listen(PORT, () => {
-    console.log(`Servidor escuchando en el puerto ${PORT} [Entorno: ${process.env.NODE_ENV || "development"}]`);
-});

@@ -7,15 +7,14 @@ import { API_URL } from "../api.js";
 function PlaylistDetailPage() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { token } = useContext(AuthContext);
+
+    const { token, currentUser } = useContext(AuthContext);
+    const esAdmin = currentUser?.rol === "admin";
     const [playlist, setPlaylist] = useState(null);
     const [cargando, setCargando] = useState(true);
-    const [eliminando, setEliminando] = useState(false);
     const [error, setError] = useState(null);
-
+    const [eliminando, setEliminando] = useState(false);
     const [confirmando, setConfirmando] = useState(false);
-    const { currentUser } = useContext(AuthContext);
-    const esAdmin = currentUser?.rol === "admin";
 
     const audioRef = useRef(null);
     const [urlActiva, setUrlActiva] = useState(null);
@@ -45,34 +44,43 @@ function PlaylistDetailPage() {
         fetchPlaylist();
     }, [id]);
 
-    const handleTogglePlay = (previewUrl) => {
+    async function handleTogglePlay(previewUrl) {
         const audio = audioRef.current;
 
-        if (urlActiva !== previewUrl) {
-            audio.src = previewUrl;
-            setUrlActiva(previewUrl);
-            audio.play();
-            setReproduciendo(true);
+        if (!audio || !previewUrl) {
             return;
         }
 
-        if (reproduciendo) {
-            audio.pause();
+        try {
+            if (urlActiva !== previewUrl) {
+                audio.pause();
+                audio.src = previewUrl;
+                audio.currentTime = 0;
+                audio.volume = 0.35;
+                audio.muted = false;
+                setUrlActiva(previewUrl);
+                setSilenciado(false);
+            }
+
+            if (audio.paused) {
+                await audio.play();
+            } else {
+                audio.pause();
+            }
+        } catch {
             setReproduciendo(false);
-        } else {
-            audio.play();
-            setReproduciendo(true);
         }
-    };
+    }
 
-    const handleToggleMute = (previewUrl) => {
-        if (urlActiva !== previewUrl) {
+    function handleToggleMute(previewUrl) {
+        const audio = audioRef.current;
+        if (!audio || urlActiva !== previewUrl) {
             return;
         }
-        const siguiente = !silenciado;
-        audioRef.current.muted = siguiente;
-        setSilenciado(siguiente);
-    };
+        const nuevoSilencio = !audio.muted;
+        audio.muted = nuevoSilencio;
+        setSilenciado(nuevoSilencio);
+    }
 
     const handleDelete = async () => {
         setError(null);
@@ -111,7 +119,7 @@ function PlaylistDetailPage() {
         );
     }
 
-    const canciones = Array.isArray(playlist.canciones) ? playlist.canciones : (playlist.tracks?.items || []).map((item) => item.track || item);
+    const canciones = Array.isArray(playlist.canciones) ? playlist.canciones : [];
 
     return (
         <section>
@@ -133,7 +141,7 @@ function PlaylistDetailPage() {
                         ) : (
                             <>
                                 <Link to={`/admin/editar-playlist/${playlist._id}`} className="boton-secundario">
-                                    Editar Producto
+                                    Editar Playlist
                                 </Link>
                                 <button className="boton-secundario" onClick={() => setConfirmando(true)}>
                                     Eliminar Playlist
@@ -146,26 +154,35 @@ function PlaylistDetailPage() {
 
             <div id="contenedor-detalle">
                 <div id="detalle-info">
-                    <img src={playlist.imagenUrl} alt={playlist.nombre} />
-                    <h1>{playlist.nombre}</h1>
-                    <p>{playlist.categoria}</p>
-                    <p>{playlist.descripcion}</p>
+                    <img src={playlist.imagenPlaylistUrl} alt={playlist.nombre} />
+
+                    <div className="detalle-info-texto">
+                        <span className="categoria-detalle">{playlist.categoria}</span>
+                        <h1>{playlist.nombre}</h1>
+                        <p className="descripcion-detalle">{playlist.descripcion}</p>
+                        <p className="cantidad-canciones">{canciones.length} canciones</p>
+
+                        {playlist.playlistSpotifyUrl && (
+                            <a href={playlist.playlistSpotifyUrl} target="_blank" rel="noreferrer" className="boton-primario">
+                                Abrir playlist en Spotify
+                            </a>
+                        )}
+                    </div>
                 </div>
 
                 <div id="detalle-canciones">
+                    <h2>Canciones</h2>
                     {canciones.length === 0 ? (
-                        <h2 className="mensaje-estado">Esta playlist todavía no tiene canciones</h2>
+                        <p className="mensaje-estado">Esta playlist todavía no tiene canciones</p>
                     ) : (
                         <div className="contenedor-canciones">
                             {canciones.map((track, index) => {
-                                const trackId = track._id || track.id || index;
-                                const previewUrl = track.preview_url || track.previewUrl || "";
-
+                                const trackId = track.idCancionSpotify || index;
                                 return (
                                     <TrackCard
                                         key={trackId}
                                         track={track}
-                                        esEstaCancion={Boolean(previewUrl) && urlActiva === previewUrl}
+                                        esEstaCancion={Boolean(track.previewUrl) && urlActiva === track.previewUrl}
                                         reproduciendo={reproduciendo}
                                         silenciado={silenciado}
                                         expandida={cancionExpandida === trackId}
@@ -179,6 +196,8 @@ function PlaylistDetailPage() {
                     )}
                 </div>
             </div>
+
+            <audio ref={audioRef} hidden preload="none" onPlay={() => setReproduciendo(true)} onPause={() => setReproduciendo(false)} onEnded={() => setReproduciendo(false)} />
         </section>
     );
 }
