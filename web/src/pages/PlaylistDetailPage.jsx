@@ -124,7 +124,7 @@ function PlaylistDetailPage() {
     return (
         <section>
             <div id="cabecera-detalle">
-                <Link to={"/playlists"}>← Volver a la biblioteca</Link>
+                <Link to={"/playlists"} className="volver-catalogo">← Volver a la biblioteca</Link>
                 {esAdmin && (
                     <div className="controles-admin">
                         {confirmando ? (

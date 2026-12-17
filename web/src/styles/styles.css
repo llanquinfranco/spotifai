@@ -636,6 +636,12 @@ footer small {
     box-sizing: border-box;
 }
 
+.volver-catalogo {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
 .controles-admin,
 .alerta-eliminar {
     display: flex;
