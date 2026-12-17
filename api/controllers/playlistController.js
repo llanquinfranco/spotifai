@@ -13,7 +13,7 @@ const parsePositiveInteger = (value, fallback) => {
 
 /**
  *  @route   GET /api/playlists
- *  @desc    Listar todas las playlists
+ *  @desc    Listar todas las playlists paginadas
  *  @access  Público
  */
 const getPlaylists = asyncHandler(async (req, res) => {
@@ -92,33 +92,44 @@ const createPlaylist = asyncHandler(async (req, res) => {
         return res.status(400).json({ message: "El nombre es obligatorio" });
     }
 
+    if (descripcion !== undefined && typeof descripcion !== "string") {
+        return res.status(400).json({ message: "La descripción debe ser texto" });
+    }
+    
+    if (typeof categoria !== "string" || !categoria.trim()) {
+        return res.status(400).json({ message: "La categoría es obligatoria" });
+    }
+    
     if (typeof playlistSpotifyUrl !== "string" || !playlistSpotifyUrl.trim()) {
         return res.status(400).json({ message: "La URL de Spotify es obligatoria" });
     }
     
-    if (descripcion !== undefined && typeof descripcion !== "string") {
-        return res.status(400).json({ message: "La descripción debe ser texto." });
-    }
-    if (categoria !== undefined && typeof categoria !== "string") {
-        return res.status(400).json({ message: "La categoría debe ser texto." });
-    }
-    
-    const idPlaylistSpotify = extraerIdPlaylist(playlistSpotifyUrl);
+    const idPlaylistSpotify = extraerIdPlaylist(playlistSpotifyUrl.trim());
     if (!idPlaylistSpotify) {
-        return res.status(400).json({ message: "Ingresá una URL válida de una playlist de Spotify." });
+        return res.status(400).json({ message: "La URL de playlist de Spotify no es válida." });
     }
 
     const existente = await Playlist.findOne({ idPlaylistSpotify });
     if (existente) {
-        return res.status(409).json({ message: "Esa playlist de Spotify ya está cargada." });
+        return res.status(409).json({ message: "Esa playlist ya está cargada" });
     }
 
     const datosSpotify = await resolverPlaylistSpotify(idPlaylistSpotify);
+    if (!Array.isArray(datosSpotify?.canciones) || datosSpotify.canciones.length === 0) {
+        return res.status(422).json({
+        message:
+            "Spotify no permitió obtener las canciones de esta playlist. La URL puede ser válida, pero el contenido no está disponible para esta aplicación",
+        });
+    }
+    
     const nuevaPlaylist = await Playlist.create({
-        ...datosSpotify,
+        idPlaylistSpotify: datosSpotify.idPlaylistSpotify,
         nombre: nombre.trim(),
-        descripcion: descripcion?.trim() || datosSpotify.descripcion,
-        categoria: categoria?.trim() || "",
+        descripcion: descripcion.trim(),
+        categoria: categoria.trim(),
+        imagenPlaylistUrl: datosSpotify.imagenPlaylistUrl || "",
+        playlistSpotifyUrl: playlistSpotifyUrl.trim(),
+        canciones: datosSpotify.canciones,
     });
     res.status(201).json(nuevaPlaylist);
 });
@@ -135,7 +146,7 @@ const updatePlaylist = asyncHandler(async (req, res) => {
     }
     const playlistActulizada = await Playlist.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
     if (!playlistActulizada) {
-        return res.status(404).json({ message: "Playlist no encontrado para actualizar" });
+        return res.status(404).json({ message: "Playlist no encontrada para actualizar" });
     }
     res.status(200).json(playlistActulizada);
 });
@@ -153,7 +164,7 @@ const deletePlaylist = asyncHandler(async (req, res) => {
 
     const playlistEliminada = await Playlist.findByIdAndDelete(id);
     if (!playlistEliminada) {
-        return res.status(404).json({ message: "Playlist no encontrada para eliminar" });
+        return res.status(404).json({ message: "Playlist no encontrada" });
     }
     res.status(200).json({ message: "Playlist eliminada correctamente" });
 });
@@ -166,3 +177,49 @@ module.exports = {
     updatePlaylist,
     deletePlaylist,
 };
+
+
+
+/* 
+const updatePlaylist = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ message: "El ID de playlist no es válido." });
+    }
+
+    const cambios = {};
+    const categoriaEntrada = req.body.category ?? req.body.categoria;
+
+    if (Object.hasOwn(req.body, "nombre")) {
+        if (typeof req.body.nombre !== "string" || !req.body.nombre.trim()) {
+        return res.status(400).json({ message: "El nombre no puede estar vacío." });
+        }
+        cambios.nombre = req.body.nombre.trim();
+    }
+    if (Object.hasOwn(req.body, "descripcion")) {
+        if (typeof req.body.descripcion !== "string") {
+        return res.status(400).json({ message: "La descripción debe ser texto." });
+        }
+        cambios.descripcion = req.body.descripcion.trim();
+    }
+    if (categoriaEntrada !== undefined) {
+        if (typeof categoriaEntrada !== "string" || !categoriaEntrada.trim()) {
+        return res.status(400).json({ message: "La categoría no puede estar vacía." });
+        }
+        cambios.categoria = categoriaEntrada.trim();
+    }
+
+    if (Object.keys(cambios).length === 0) {
+        return res.status(400).json({ message: "No se recibieron campos editables." });
+    }
+
+    const playlist = await Playlist.findByIdAndUpdate(id, cambios, {
+        new: true,
+        runValidators: true,
+    });
+    if (!playlist) {
+        return res.status(404).json({ message: "Playlist no encontrada." });
+    }
+    return res.status(200).json(playlist);
+});
+*/

@@ -9,6 +9,7 @@ import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";
 import CreatePlaylistPage from "./pages/CreatePlaylistPage";
 import EditPlaylistPage from "./pages/EditPlaylistPage";
+import MessagesPage from "./pages/MessagesPage"
 import NotFoundPage from "./pages/NotFoundPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Footer from "./components/Footer";
@@ -52,6 +53,15 @@ function App() {
                         element={
                             <ProtectedRoute soloAdmin>
                                 <EditPlaylistPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    
+                    <Route
+                        path="/admin/consultas"
+                        element={
+                            <ProtectedRoute>
+                                <MessagesPage />
                             </ProtectedRoute>
                         }
                     />

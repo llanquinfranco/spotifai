@@ -114,7 +114,7 @@ button {
     border-radius: 20px;
     gap: 0;
     padding: 25px 30px;
-    margin-top: 15px;
+    margin-top: 30px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     box-sizing: border-box;
 }
@@ -918,10 +918,13 @@ footer small {
 /* --- Contacto (ContactPage.jsx) --- */
 /* --- Login (LoginPage.jsx) --- */
 /* --- 404 (NotFoundPage.jsx) --- */
+/* --- Crear Playlist (CreatePlaylistPage.jsx) --- */
+/* --- Editar Playlist (EditPlaylistPage.jsx) --- */
 
 #contenedor-contacto,
 #contenedor-login,
-#contenedor-404 {
+#contenedor-404,
+#contenedor-abm-playlist {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -932,14 +935,154 @@ footer small {
 }
 
 #contenedor-contacto .formulario-base {
-    max-width: 720px;
+    max-width: 620px;
 }
 
 #contenedor-login .formulario-base {
     max-width: 460px;
-    margin-top: 30px;
 }
 
 #contenedor-404 h2 {
     margin: 30px auto 40px;
 }
+
+#contenedor-abm-playlist .formulario-base {
+    max-width: 600px;
+    margin-top: 30px;
+}
+
+#contenedor-abm-playlist small {
+    margin-bottom: 20px;
+    color: var(--color-text-muted);
+}
+
+.acciones-formulario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+
+
+
+/* --- Ver Consultas (MessagesPage.jsx) --- */
+
+#contenedor-mensajes {
+    max-width: 1200px;
+    width: calc(100% - 48px);
+    margin: 24px auto 48px;
+    box-sizing: border-box;
+}
+
+.cabecera-mensajes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.cabecera-mensajes h1 {
+    margin: 0;
+}
+
+.filtro-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.lista-consultas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tarjeta-consulta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-consulta:hover {
+    background-color: var(--color-surface-elevated);
+}
+
+
+.detalles-mensaje {
+    color: var(--color-text-muted);
+}
+
+.encabezado-consulta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.autor-consulta {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.autor-consulta h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.autor-consulta a {
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+.autor-consulta a:hover {
+    text-decoration: underline;
+}
+
+.encabezado-consulta time {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+.texto-consulta {
+    margin: 0;
+    color: var(--color-text-main);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.pie-consulta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+    flex-wrap: wrap;
+}
+
+.estado-mensaje {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+

@@ -21,6 +21,11 @@ const trackSchema = new mongoose.Schema(
             trim: true,
             default: "",
         },
+        idAlbum: {
+            type: String,
+            trim: true,
+            default: "",
+        },
         imagenAlbumUrl: {
             type: String,
             trim: true,
@@ -44,12 +49,6 @@ const trackSchema = new mongoose.Schema(
         esExplicita: {
             type: Boolean,
             default: false,
-        },
-        popularidad: {
-            type: Number,
-            min: 0,
-            max: 100,
-            default: null,
         },
     },
     { _id: false },

@@ -51,6 +51,9 @@ function Navbar() {
                             <Link to="/admin/crear-playlist">
                                 Crear playlist
                             </Link>
+                            <Link to="/admin/consultas">
+                                Ver consultas
+                            </Link>
                             <Link to="/" onClick={handleLogout}>
                                 Cerrar sesión
                             </Link>

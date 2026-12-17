@@ -147,27 +147,24 @@ function normalizarPlaylistApify(rawData) {
         .filter((track) => track && typeof track.title === "string" && track.title.trim())
         .map((track) => ({
             idCancionSpotify: track.trackId || "",
-            albumId: track.albumId || "",
             titulo: track.title.trim(),
-            artistas: dividirArtistas(track.artists),
+            artistas: track.artists,
             nombreAlbum: track.albumName || "",
+            idAlbum: track.albumId || "",
             imagenAlbumUrl: "",
             cancionSpotifyUrl: track.trackUrl || "",
             previewUrl: track.audioPreviewUrl || null,
             fechaLanzamiento: "",
             esExplicita: Boolean(track.isExplicit),
-            popularidad: null,
         }));
-
-    const idSpotify = playlist.id || "";
-
+    
     return {
-        idPlaylistSpotify: idSpotify,
+        idPlaylistSpotify: playlist.id,
         nombre: (playlist.name || "").trim(),
         descripcion: (playlist.description || "").trim(),
+        categoria: (playlist.category || "").trim(),
         imagenPlaylistUrl: playlist.imageUrl || "",
-        playlistSpotifyUrl:
-            playlist.url || (idSpotify ? `https://open.spotify.com/playlist/${idSpotify}` : ""),
+        playlistSpotifyUrl: playlist.url,
         canciones,
     };
 }

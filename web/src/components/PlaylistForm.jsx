@@ -107,7 +107,7 @@ function PlaylistForm() {
                 <label htmlFor="playlistSpotifyUrl">URL de playlist en Spotify</label>
                 <input id="playlistSpotifyUrl" name="playlistSpotifyUrl" type="url" value={form.playlistSpotifyUrl} onChange={handleChange} required={!esEdicion} placeholder="https://open.spotify.com/playlist/..." />
 
-                {esEdicion && <small>Si cambiás el enlace por otra playlist, se vuelven a resolver su imagen y canciones.</small>}
+                {esEdicion && <small>Si cambiás el enlace por otra playlist, se vuelven a resolver su imagen y canciones</small>}
 
                 <div className="acciones-formulario">
                     <button className="boton-primario" type="submit" disabled={cargando || enviando}>

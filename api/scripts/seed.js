@@ -10,14 +10,12 @@ const { normalizarPlaylistSpotify, normalizarPlaylistApify, enriquecerTracksConA
 
 const CARPETA_JSON = path.join(__dirname, "..", "data");
 
-const CATEGORIAS_POR_ARCHIVO = {
-    "this-is-taylor-swift": "Pop",
-    "edm-hits": "Electronica"
-};
+function obtenerCategoriaDesdeJson(snapshot, nombreArchivo) {
+    const doc = Array.isArray(snapshot) ? snapshot[0] : snapshot;
+    const categoriaJson = typeof doc?.category === "string" ? doc.category.trim() : "";
+    if (categoriaJson) return categoriaJson;
 
-function categoriaDesdeArchivo(nombreArchivo) {
-    const clave = path.basename(nombreArchivo, ".json").toLowerCase();
-    return CATEGORIAS_POR_ARCHIVO[clave] || clave.replaceAll("-", " ");
+    return path.basename(nombreArchivo, ".json").toLowerCase().replaceAll("-", " ");
 }
 
 function hashIdNumerico(texto) {
@@ -105,13 +103,15 @@ async function main() {
                 throw new Error(`${archivo} no tiene un nombre de playlist válido.`);
             }
 
+            const categoria = obtenerCategoriaDesdeJson(snapshot, archivo);
+
             const resultado = await Playlist.updateOne(
                 { idJsonOrigen: idOrigen },
                 {
                     $set: {
                         ...datosNormalizados,
                         idJsonOrigen: idOrigen,
-                        categoria: categoriaDesdeArchivo(archivo),
+                        categoria,
                         idPlaylistSpotify: datosNormalizados.idPlaylistSpotify || "",
                         playlistSpotifyUrl: datosNormalizados.playlistSpotifyUrl || "",
                     },
@@ -122,7 +122,7 @@ async function main() {
             if (resultado.upsertedCount > 0) insertadas++;
             else if (resultado.modifiedCount > 0) actualizadas++;
 
-            console.log(`${archivo}: ${datosNormalizados.canciones.length} canciones procesadas.`);
+            console.log(`${archivo} [${categoria}]: ${datosNormalizados.canciones.length} canciones procesadas.`);
         }
 
         const adminUsername = process.env.SEED_ADMIN_USERNAME?.trim();
