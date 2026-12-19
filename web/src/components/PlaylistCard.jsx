@@ -6,8 +6,8 @@ function PlaylistCard({ playlist }) {
     return (
         <article className="tarjeta-playlist">
             <img src={playlist.imagenPlaylistUrl} alt={playlist.nombre} />
+            <p className="categoria-playlist">{playlist.categoria}</p>
             <h2>{playlist.nombre}</h2>
-            <p>{playlist.categoria}</p>
             <p>{playlist.descripcion}</p>
             <div id="acciones-playlist">
                 <Link to={`/playlists/${playlist._id}`} className="boton-primario">

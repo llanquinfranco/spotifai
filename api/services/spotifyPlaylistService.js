@@ -1,3 +1,8 @@
+const fs = require("node:fs/promises");
+const path = require("node:path");
+
+const CACHE_ALBUMES_PATH = path.join(__dirname, "..", ".cache", "spotify-albums.json");
+
 let tokenCache = null;
 let tokenExpiraEn = 0;
 
@@ -9,6 +14,27 @@ function crearError(status, message) {
     const error = new Error(message);
     error.status = status;
     return error;
+}
+
+async function cargarCacheAlbumes() {
+    try {
+        const contenido = await fs.readFile(CACHE_ALBUMES_PATH, "utf8");
+        const datos = JSON.parse(contenido);
+        if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+            throw new Error("El contenido no es un objeto JSON.");
+        }
+        return new Map(Object.entries(datos));
+    } catch (error) {
+        if (error.code === "ENOENT") return new Map();
+        throw new Error(`No se pudo leer la caché de álbumes: ${error.message}`);
+    }
+}
+
+async function guardarCacheAlbumes(cache) {
+    await fs.mkdir(path.dirname(CACHE_ALBUMES_PATH), { recursive: true });
+    const temporal = `${CACHE_ALBUMES_PATH}.${process.pid}.tmp`;
+    await fs.writeFile(temporal, JSON.stringify(Object.fromEntries(cache), null, 2), "utf8");
+    await fs.rename(temporal, CACHE_ALBUMES_PATH);
 }
 
 function extraerIdPlaylist(valor) {
@@ -91,21 +117,6 @@ async function spotifyGet(path, reintentos = 2) {
     return data;
 }
 
-function dividirArtistas(artistas) {
-    if (Array.isArray(artistas)) {
-        return artistas
-            .map((artista) => (typeof artista === "string" ? artista.trim() : artista?.name?.trim()))
-            .filter(Boolean);
-    }
-    if (typeof artistas === "string" && artistas.trim()) {
-        return artistas
-            .split(",")
-            .map((artista) => artista.trim())
-            .filter(Boolean);
-    }
-    return [];
-}
-
 function normalizarPlaylistSpotify(playlist, items = [], idPlaylistSpotify = "") {
     const itemsOrigen = items.length > 0 ? items : playlist.tracks?.items || [];
     const canciones = itemsOrigen
@@ -149,6 +160,7 @@ function normalizarPlaylistApify(rawData) {
             idCancionSpotify: track.trackId || "",
             titulo: track.title.trim(),
             artistas: track.artists,
+            duracion: track.durationFormatted || "",
             nombreAlbum: track.albumName || "",
             idAlbum: track.albumId || "",
             imagenAlbumUrl: "",
@@ -171,78 +183,66 @@ function normalizarPlaylistApify(rawData) {
 
 async function obtenerAlbumesConCache(albumIds, cacheAlbumes) {
     const idsUnicos = [...new Set(albumIds.filter(Boolean))];
-    const faltantes = idsUnicos.filter((id) => !cacheAlbumes.has(id));
+    let cambios = 0;
 
-    for (let i = 0; i < faltantes.length; i += 20) {
-        if (i > 0) await sleep(350);
+    for (const id of idsUnicos) {
+        const entrada = cacheAlbumes.get(id);
+        if (entrada?.noDisponibleHasta) {
+            if (Date.now() < Date.parse(entrada.noDisponibleHasta)) continue;
+            cacheAlbumes.delete(id);
+        } else if (entrada) {
+            continue;
+        }
 
-        const lote = faltantes.slice(i, i + 20);
         try {
-            const data = await spotifyGet(`/albums?ids=${lote.map(encodeURIComponent).join(",")}`);
-            const albums = Array.isArray(data.albums) ? data.albums : [];
-            for (const id of lote) {
-                const album = albums.find((item) => item && item.id === id) || null;
-                cacheAlbumes.set(id, album);
-            }
-        } catch (err) {
-            const esRateLimit =
-                err.status === 503 || /too many requests|rate limit/i.test(err.message || "");
-            console.warn(`[AlbumBatch] Falló lote (${lote.length} álbumes): ${err.message}`);
+            const album = await spotifyGet(`/albums/${encodeURIComponent(id)}`);
+            cacheAlbumes.set(id, {
+                imagenAlbumUrl: album.images?.[0]?.url || "",
+                fechaLanzamiento: album.release_date || "",
+                consultadoEn: new Date().toISOString(),
+            });
+            cambios++;
+        } catch (error) {
+            console.warn(`[Spotify album ${id}] ${error.message}`);
 
-            if (esRateLimit) {
-                for (const id of lote) {
-                    if (!cacheAlbumes.has(id)) cacheAlbumes.set(id, null);
-                }
-                await sleep(1500);
-                continue;
-            }
-
-            for (const id of lote) {
-                await sleep(150);
-                try {
-                    const individual = await spotifyGet(`/albums/${encodeURIComponent(id)}`);
-                    cacheAlbumes.set(id, individual || null);
-                } catch (errInd) {
-                    console.warn(`[AlbumSingle] Falló álbum ${id}: ${errInd.message}`);
-                    cacheAlbumes.set(id, null);
-                }
+            if (error.spotifyStatus === 404) {
+                cacheAlbumes.set(id, {
+                    noDisponibleHasta: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+                });
+                cambios++;
+            } else {
+                const sinCredenciales = !process.env.SPOTIFY_CLIENT_ID || !process.env.SPOTIFY_CLIENT_SECRET;
+                const sinAccesoGlobal = [401, 403, 429].includes(error.spotifyStatus) || error.status >= 500;
+                if (sinCredenciales || sinAccesoGlobal) break;
             }
         }
+
+        if (cambios >= 25) {
+            await guardarCacheAlbumes(cacheAlbumes);
+            cambios = 0;
+        }
+        await sleep(120);
     }
 
-    return cacheAlbumes;
+    if (cambios > 0) await guardarCacheAlbumes(cacheAlbumes);
 }
 
-async function enriquecerTracksConAlbumesApify(tracks, fallbackImagenUrl = "", cacheAlbumes = new Map()) {
+async function enriquecerTracksConAlbumesApify(tracks, cacheAlbumes) {
     if (!Array.isArray(tracks) || tracks.length === 0) return [];
 
-    const albumIds = tracks.map((track) => track.albumId).filter(Boolean);
-    await obtenerAlbumesConCache(albumIds, cacheAlbumes);
+    await obtenerAlbumesConCache(
+        tracks.map((track) => track.idAlbum),
+        cacheAlbumes,
+    );
 
-    let conPortadaPropia = 0;
-    let conFallback = 0;
-
-    const resultado = tracks.map((track) => {
-        const albumInfo = track.albumId ? cacheAlbumes.get(track.albumId) : null;
-        const portadaAlbum = albumInfo?.images?.[0]?.url || "";
-        const imagenAlbum = portadaAlbum || track.imagenAlbumUrl || fallbackImagenUrl || "";
-        const fechaLanzamiento = albumInfo?.release_date || track.fechaLanzamiento || "";
-
-        if (portadaAlbum) conPortadaPropia++;
-        else conFallback++;
-
-        const trackLimpio = { ...track };
-        delete trackLimpio.albumId;
-
+    return tracks.map((track) => {
+        const album = cacheAlbumes.get(track.idAlbum);
         return {
-            ...trackLimpio,
-            imagenAlbumUrl: imagenAlbum,
-            fechaLanzamiento,
+            ...track,
+            imagenAlbumUrl: album?.imagenAlbumUrl || track.imagenAlbumUrl || "",
+            fechaLanzamiento: album?.fechaLanzamiento || track.fechaLanzamiento || "",
         };
     });
-
-    console.log(`[Portadas álbumes] ${conPortadaPropia} con tapa de disco, ${conFallback} con fallback.`);
-    return resultado;
 }
 
 async function resolverPlaylistSpotify(idPlaylistSpotify) {
@@ -264,6 +264,8 @@ async function resolverPlaylistSpotify(idPlaylistSpotify) {
 }
 
 module.exports = {
+    cargarCacheAlbumes,
+    guardarCacheAlbumes,
     extraerIdPlaylist,
     normalizarPlaylistSpotify,
     normalizarPlaylistApify,

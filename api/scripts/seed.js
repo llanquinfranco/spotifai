@@ -6,17 +6,9 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const Playlist = require("../models/Playlist");
 const User = require("../models/User");
-const { normalizarPlaylistSpotify, normalizarPlaylistApify, enriquecerTracksConAlbumesApify } = require("../services/spotifyPlaylistService");
+const { normalizarPlaylistApify, enriquecerTracksConAlbumesApify, cargarCacheAlbumes } = require("../services/spotifyPlaylistService");
 
 const CARPETA_JSON = path.join(__dirname, "..", "data");
-
-function obtenerCategoriaDesdeJson(snapshot, nombreArchivo) {
-    const doc = Array.isArray(snapshot) ? snapshot[0] : snapshot;
-    const categoriaJson = typeof doc?.category === "string" ? doc.category.trim() : "";
-    if (categoriaJson) return categoriaJson;
-
-    return path.basename(nombreArchivo, ".json").toLowerCase().replaceAll("-", " ");
-}
 
 function hashIdNumerico(texto) {
     let hash = 0;
@@ -48,8 +40,8 @@ async function main() {
     await mongoose.connect(process.env.MONGODB_URI);
 
     try {
+        const cacheAlbumes = await cargarCacheAlbumes();
         const idsOrigen = new Set();
-        const cacheAlbumes = new Map();
         let insertadas = 0;
         let actualizadas = 0;
 
@@ -63,47 +55,26 @@ async function main() {
                 throw new Error(`No se pudo leer ${archivo} como JSON: ${error.message}`);
             }
 
-            const esFormatoApify =
-                Array.isArray(snapshot) ||
-                (snapshot &&
-                    typeof snapshot === "object" &&
-                    Array.isArray(snapshot.tracks) &&
-                    !snapshot.tracks?.items);
+            const datosNormalizados = normalizarPlaylistApify(snapshot);
 
-            let idOrigen;
-            let datosNormalizados;
-
-            if (esFormatoApify) {
-                datosNormalizados = normalizarPlaylistApify(snapshot);
-                datosNormalizados.canciones = await enriquecerTracksConAlbumesApify(
-                    datosNormalizados.canciones,
-                    datosNormalizados.imagenPlaylistUrl,
-                    cacheAlbumes,
-                );
-
-                const baseId = datosNormalizados.idPlaylistSpotify || path.basename(archivo, ".json");
-                idOrigen = hashIdNumerico(baseId);
-            } else {
-                if (!Number.isSafeInteger(snapshot.id)) {
-                    throw new Error(`${archivo} debe tener un id numérico de origen.`);
-                }
-                if (!Array.isArray(snapshot.tracks?.items)) {
-                    throw new Error(`${archivo} no tiene el arreglo tracks.items esperado.`);
-                }
-                idOrigen = snapshot.id;
-                datosNormalizados = normalizarPlaylistSpotify(snapshot, snapshot.tracks.items, "");
+            if (!datosNormalizados.categoria) {
+                throw new Error(`${archivo}: falta category en el JSON.`);
             }
-
-            if (idsOrigen.has(idOrigen)) {
-                throw new Error(`El id de origen ${idOrigen} está repetido en los JSON.`);
-            }
-            idsOrigen.add(idOrigen);
 
             if (!datosNormalizados.nombre) {
                 throw new Error(`${archivo} no tiene un nombre de playlist válido.`);
             }
 
-            const categoria = obtenerCategoriaDesdeJson(snapshot, archivo);
+            const idOrigen = hashIdNumerico(datosNormalizados.idPlaylistSpotify);
+            if (idsOrigen.has(idOrigen)) {
+                throw new Error(`El id de origen ${idOrigen} está repetido en los JSON.`);
+            }
+            idsOrigen.add(idOrigen);
+
+            datosNormalizados.canciones = await enriquecerTracksConAlbumesApify(
+                datosNormalizados.canciones,
+                cacheAlbumes,
+            );
 
             const resultado = await Playlist.updateOne(
                 { idJsonOrigen: idOrigen },
@@ -111,18 +82,18 @@ async function main() {
                     $set: {
                         ...datosNormalizados,
                         idJsonOrigen: idOrigen,
-                        categoria,
-                        idPlaylistSpotify: datosNormalizados.idPlaylistSpotify || "",
-                        playlistSpotifyUrl: datosNormalizados.playlistSpotifyUrl || "",
                     },
                 },
                 { upsert: true, runValidators: true },
             );
 
-            if (resultado.upsertedCount > 0) insertadas++;
-            else if (resultado.modifiedCount > 0) actualizadas++;
+            if (resultado.upsertedCount > 0) {
+                insertadas++;
+            } else if (resultado.modifiedCount > 0) {
+                actualizadas++;
+            }
 
-            console.log(`${archivo} [${categoria}]: ${datosNormalizados.canciones.length} canciones procesadas.`);
+            console.log(`${archivo} [${datosNormalizados.categoria}]: ${datosNormalizados.canciones.length} canciones procesadas.`);
         }
 
         const adminUsername = process.env.SEED_ADMIN_USERNAME?.trim();
@@ -150,9 +121,7 @@ async function main() {
             console.log("Variables SEED_ADMIN_* incompletas; se omitió el seed del admin.");
         }
 
-        console.log(
-            `Seed terminado. Nuevas: ${insertadas}; actualizadas: ${actualizadas}; leídas: ${archivos.length}.`,
-        );
+        console.log(`Seed terminado. Nuevas: ${insertadas}; actualizadas: ${actualizadas}; leídas: ${archivos.length}.`);
     } finally {
         await mongoose.disconnect();
     }

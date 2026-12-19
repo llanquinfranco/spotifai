@@ -16,6 +16,10 @@ const trackSchema = new mongoose.Schema(
             type: [String],
             default: [],
         },
+        duracion: {
+            type: String,
+            default: "" 
+        },
         nombreAlbum: {
             type: String,
             trim: true,

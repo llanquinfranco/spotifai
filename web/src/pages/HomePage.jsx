@@ -72,16 +72,16 @@ function HomePage() {
             <section id="imagenes">
                 <h2>Descubrí las funcionalidades</h2>
                 <div>
-                    <img src="/img/ss1.png" alt="Logo SpotiFAI" />
-                    <p>Explora nuestra colección y encuentra canciones en todo momento. Ya sea que busques tus clásicos favoritos o nuevas, aquí hay algo para todos.</p>
+                    <img src="/img/ss1.png" alt="Catálogo de playlists en SpotiFAI" />
+                    <p>Explorá nuestro catálogo curado de playlists y encontrá música para cada momento, desde clásicos hasta lanzamientos recientes</p>
                 </div>
                 <div>
-                    <img src="/img/ss2.png" alt="Logo SpotiFAI" />
-                    <p>Puedes conocer la popularidad de tu canción favorita y algunos datos extra como su duración o en que álbum se encuentra.</p>
+                    <img src="/img/ss2.png" alt="Detalle de canciones en SpotiFAI" />
+                    <p>Consultá la información esencial de cada canción —artista, álbum, año de lanzamiento y duración— en una vista clara y ordenada</p>
                 </div>
                 <div>
-                    <img src="/img/ss3.png" alt="Logo SpotiFAI" />
-                    <p>En nuestra plataforma, tienes la opción de reproducir fragmentos de canciones para que puedas disfrutar de momentos específicos que más te gusten.</p>
+                    <img src="/img/ss3.png" alt="Reproductor de vista previa en SpotiFAI" />
+                    <p>Escuchá fragmentos de vista previa directamente desde el listado y abrí tus temas favoritos en Spotify en un clic</p>
                 </div>
             </section>
         </>

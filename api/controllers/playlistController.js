@@ -85,14 +85,14 @@ const getPlaylistById = asyncHandler(async (req, res) => {
  *  @access  Privado (JWT)
  */
 const createPlaylist = asyncHandler(async (req, res) => {
-    const { nombre, descripcion, categoria, playlistSpotifyUrl } = req.body;
+    const { nombre, descripcion = "", categoria, playlistSpotifyUrl } = req.body;
 
     // Validación preventiva antes de persistir
     if (typeof nombre !== "string" || !nombre.trim()) {
         return res.status(400).json({ message: "El nombre es obligatorio" });
     }
 
-    if (descripcion !== undefined && typeof descripcion !== "string") {
+    if (typeof descripcion !== "string") {
         return res.status(400).json({ message: "La descripción debe ser texto" });
     }
     
@@ -106,7 +106,7 @@ const createPlaylist = asyncHandler(async (req, res) => {
     
     const idPlaylistSpotify = extraerIdPlaylist(playlistSpotifyUrl.trim());
     if (!idPlaylistSpotify) {
-        return res.status(400).json({ message: "La URL de playlist de Spotify no es válida." });
+        return res.status(400).json({ message: "La URL de playlist de Spotify no es válida" });
     }
 
     const existente = await Playlist.findOne({ idPlaylistSpotify });
@@ -144,11 +144,47 @@ const updatePlaylist = asyncHandler(async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(400).json({ message: "El ID proporcionado no tiene un formato válido" });
     }
-    const playlistActulizada = await Playlist.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
-    if (!playlistActulizada) {
-        return res.status(404).json({ message: "Playlist no encontrada para actualizar" });
+    
+    const actual = await Playlist.findById(id);
+    if (!actual) {
+        return res.status(404).json({ message: "Playlist no encontrada" });
     }
-    res.status(200).json(playlistActulizada);
+    
+    const tiene = (campo) => Object.prototype.hasOwnProperty.call(req.body, campo);
+    if (tiene("playlistSpotifyUrl")) {
+        const url = req.body.playlistSpotifyUrl;
+        if (typeof url !== "string" || url.trim() !== actual.playlistSpotifyUrl) {
+            return res.status(400).json({
+                message: "No se puede cambiar la URL sin volver a resolver la playlist y sus canciones.",
+            });
+        }
+    }
+
+    const cambios = {};
+    for (const campo of ["nombre", "categoria"]) {
+        if (!tiene(campo)) continue;
+        if (typeof req.body[campo] !== "string" || !req.body[campo].trim()) {
+            return res.status(400).json({ message: `${campo} es obligatorio y no puede estar vacío.` });
+        }
+        cambios[campo] = req.body[campo].trim();
+    }
+
+    if (tiene("descripcion")) {
+        if (typeof req.body.descripcion !== "string") {
+            return res.status(400).json({ message: "La descripción debe ser texto." });
+        }
+        cambios.descripcion = req.body.descripcion.trim();
+    }
+
+    if (Object.keys(cambios).length === 0) {
+        return res.status(400).json({ message: "No se recibieron campos editables." });
+    }
+
+    const actualizada = await Playlist.findByIdAndUpdate(id, cambios, {
+        new: true,
+        runValidators: true,
+    });
+    return res.status(200).json(actualizada);
 });
 
 /**

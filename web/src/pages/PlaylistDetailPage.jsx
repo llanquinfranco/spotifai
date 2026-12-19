@@ -20,7 +20,6 @@ function PlaylistDetailPage() {
     const [urlActiva, setUrlActiva] = useState(null);
     const [reproduciendo, setReproduciendo] = useState(false);
     const [silenciado, setSilenciado] = useState(false);
-    const [cancionExpandida, setCancionExpandida] = useState(null);
 
     useEffect(() => {
         const fetchPlaylist = async () => {
@@ -185,10 +184,8 @@ function PlaylistDetailPage() {
                                         esEstaCancion={Boolean(track.previewUrl) && urlActiva === track.previewUrl}
                                         reproduciendo={reproduciendo}
                                         silenciado={silenciado}
-                                        expandida={cancionExpandida === trackId}
                                         onTogglePlay={handleTogglePlay}
                                         onToggleMute={handleToggleMute}
-                                        onToggleInfo={() => setCancionExpandida((prev) => (prev === trackId ? null : trackId))}
                                     />
                                 );
                             })}
