@@ -746,11 +746,11 @@ footer small {
 
 .tarjeta-cancion {
     display: grid;
-    grid-template-columns: 68px minmax(160px, 1fr) auto;
+    grid-template-columns: 50px 80px minmax(160px, 1fr) auto;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     padding: 12px 16px;
-    min-height: 96px;
+    min-height: 104px;
     box-sizing: border-box;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -762,9 +762,45 @@ footer small {
     background-color: var(--color-surface-elevated);
 }
 
-.tarjeta-cancion img {
-    width: 68px;
-    height: 68px;
+.tarjeta-cancion.activa,
+.tarjeta-cancion.activa:hover {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-primary-hover);
+}
+
+.columna-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+}
+
+.boton-play-fila {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icono-estado-play {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+    filter: invert(1) brightness(1) !important;
+    opacity: 1 !important;
+    transition: none;
+}
+
+.tarjeta-cancion > img {
+    width: 80px;
+    height: 80px;
     object-fit: cover;
     border-radius: 6px;
 }
@@ -779,7 +815,7 @@ footer small {
 .info-cancion h3 {
     font-size: 1rem;
     line-height: 1.25;
-    margin-bottom: 2px;
+    margin: 0 0 2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -793,14 +829,22 @@ footer small {
     min-width: 0;
 }
 
-.subtitulo-cancion p {
+.info-cancion p,
+.subtitulo-cancion p,
+.album-cancion,
+.duracion-cancion {
     margin: 0;
+    font-size: 0.85rem;
     line-height: 1.3;
     color: var(--color-text-muted);
-    font-size: 0.88rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.subtitulo-cancion p {
+    flex: 1;
+    min-width: 0;
 }
 
 .etiqueta-explicita {
@@ -818,14 +862,8 @@ footer small {
     border-radius: 3px;
 }
 
-.album-cancion {
-    margin: 0;
-    line-height: 1.3;
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.duracion-cancion {
+    font-variant-numeric: tabular-nums;
 }
 
 .acciones-cancion {
@@ -834,20 +872,6 @@ footer small {
     justify-content: flex-end;
     gap: 8px;
     flex-wrap: wrap;
-}
-
-.acciones-cancion .boton-primario,
-.acciones-cancion .boton-secundario {
-    min-height: 34px;
-    height: 34px;
-    padding: 0 12px;
-    font-size: 0.75rem;
-    white-space: nowrap;
-}
-
-.espacio-boton {
-    display: inline-block;
-    height: 34px;
 }
 
 
@@ -942,6 +966,45 @@ footer small {
     max-width: 460px;
 }
 
+.campo-password {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.campo-password input {
+    width: 100%;
+    padding-right: 2.8rem;
+    margin-bottom: 0;
+}
+
+.boton-toggle-password {
+    position: absolute;
+    right: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.boton-toggle-password img {
+    width: 20px;
+    height: 20px;
+    filter: invert(1);
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+}
+
+.boton-toggle-password:hover img {
+    opacity: 1;
+}
+
 #contenedor-404 h2 {
     margin: 30px auto 40px;
 }
@@ -949,6 +1012,13 @@ footer small {
 #contenedor-abm-playlist .formulario-base {
     max-width: 600px;
     margin-top: 30px;
+}
+
+.formulario-base input.input-bloqueado,
+.formulario-base input[readonly] {
+    background-color: var(--color-background);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
 }
 
 #contenedor-abm-playlist small {

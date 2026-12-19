@@ -205,14 +205,14 @@ async function obtenerAlbumesConCache(albumIds, cacheAlbumes) {
         } catch (error) {
             console.warn(`[Spotify album ${id}] ${error.message}`);
 
-            if (error.spotifyStatus === 404) {
+            if (error.status === 404) {
                 cacheAlbumes.set(id, {
                     noDisponibleHasta: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
                 });
                 cambios++;
             } else {
                 const sinCredenciales = !process.env.SPOTIFY_CLIENT_ID || !process.env.SPOTIFY_CLIENT_SECRET;
-                const sinAccesoGlobal = [401, 403, 429].includes(error.spotifyStatus) || error.status >= 500;
+                const sinAccesoGlobal = [401, 403, 429].includes(error.status) || error.status >= 500;
                 if (sinCredenciales || sinAccesoGlobal) break;
             }
         }

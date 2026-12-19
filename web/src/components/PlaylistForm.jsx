@@ -105,7 +105,7 @@ function PlaylistForm() {
                 <input id="categoria" name="categoria" value={form.categoria} onChange={handleChange} maxLength={60} />
 
                 <label htmlFor="playlistSpotifyUrl">URL de playlist en Spotify</label>
-                <input id="playlistSpotifyUrl" name="playlistSpotifyUrl" type="url" value={form.playlistSpotifyUrl} onChange={handleChange} required={!esEdicion} readOnly={esEdicion} placeholder="https://open.spotify.com/playlist/..." />
+                <input id="playlistSpotifyUrl" name="playlistSpotifyUrl" type="url" className={esEdicion ? "input-bloqueado" : undefined} value={form.playlistSpotifyUrl} onChange={handleChange} required={!esEdicion} readOnly={esEdicion} aria-readonly={esEdicion} placeholder="https://open.spotify.com/playlist/..." />
 
                 {esEdicion && <small>La URL no se puede modificar al editar. Para cambiar de playlist, creá una nueva</small>}
 

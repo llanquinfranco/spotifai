@@ -19,8 +19,7 @@ function PlaylistDetailPage() {
     const audioRef = useRef(null);
     const [urlActiva, setUrlActiva] = useState(null);
     const [reproduciendo, setReproduciendo] = useState(false);
-    const [silenciado, setSilenciado] = useState(false);
-
+    
     useEffect(() => {
         const fetchPlaylist = async () => {
             setCargando(true);
@@ -42,6 +41,29 @@ function PlaylistDetailPage() {
 
         fetchPlaylist();
     }, [id]);
+    
+    const canciones = Array.isArray(playlist?.canciones) ? playlist.canciones : [];
+    const trackActual = canciones.find((track) => track.previewUrl && track.previewUrl === urlActiva);
+
+    
+    useEffect(() => {
+        if (reproduciendo && trackActual?.titulo) {
+            document.title = `SpotiFAI - ${trackActual.titulo}`;
+        } else {
+            document.title = "SpotiFAI";
+        }
+        return () => {
+            document.title = "SpotiFAI";
+        };
+    }, [reproduciendo, trackActual?.titulo]);
+    
+    useEffect(() => {
+        return () => {
+            if (audioRef.current) {
+                audioRef.current.pause();
+            }
+        };
+    }, []);
 
     async function handleTogglePlay(previewUrl) {
         const audio = audioRef.current;
@@ -55,10 +77,9 @@ function PlaylistDetailPage() {
                 audio.pause();
                 audio.src = previewUrl;
                 audio.currentTime = 0;
-                audio.volume = 0.35;
+                audio.volume = 0.5;
                 audio.muted = false;
                 setUrlActiva(previewUrl);
-                setSilenciado(false);
             }
 
             if (audio.paused) {
@@ -69,16 +90,6 @@ function PlaylistDetailPage() {
         } catch {
             setReproduciendo(false);
         }
-    }
-
-    function handleToggleMute(previewUrl) {
-        const audio = audioRef.current;
-        if (!audio || urlActiva !== previewUrl) {
-            return;
-        }
-        const nuevoSilencio = !audio.muted;
-        audio.muted = nuevoSilencio;
-        setSilenciado(nuevoSilencio);
     }
 
     const handleDelete = async () => {
@@ -118,7 +129,7 @@ function PlaylistDetailPage() {
         );
     }
 
-    const canciones = Array.isArray(playlist.canciones) ? playlist.canciones : [];
+    
 
     return (
         <section>
@@ -183,9 +194,7 @@ function PlaylistDetailPage() {
                                         track={track}
                                         esEstaCancion={Boolean(track.previewUrl) && urlActiva === track.previewUrl}
                                         reproduciendo={reproduciendo}
-                                        silenciado={silenciado}
                                         onTogglePlay={handleTogglePlay}
-                                        onToggleMute={handleToggleMute}
                                     />
                                 );
                             })}

@@ -1,10 +1,32 @@
-function TrackCard({ track, esEstaCancion, reproduciendo, silenciado, onTogglePlay, onToggleMute }) {
+function TrackCard({ track, esEstaCancion, reproduciendo, onTogglePlay }) {
     
     const artistas = Array.isArray(track.artistas) ? track.artistas.join(", ") : "";
     const anio = track.fechaLanzamiento?.slice(0, 4);
 
     return (
-        <article className="tarjeta-cancion">
+        <article className={`tarjeta-cancion ${esEstaCancion && reproduciendo ? "activa" : ""}`}>
+            <div className="columna-play">
+                {track.previewUrl ? (
+                    <button
+                        type="button"
+                        className="boton-play-fila"
+                        onClick={() => onTogglePlay(track.previewUrl)}
+                    >
+                        <img
+                            className="icono-estado-play"
+                            src={esEstaCancion && reproduciendo ? "/icons/pause.svg" : "/icons/play.svg"}
+                            alt={esEstaCancion && reproduciendo ? "Pausa" : "Play"}
+                        />
+                    </button>
+                ) : (
+                    <img
+                        className="icono-estado-play"
+                        src="/icons/not-preview.svg"
+                        alt="Sin Preview"
+                    />
+                )}
+            </div>
+            
             <img
                 src={track.imagenAlbumUrl || "/img/not-found.jpg"}
                 alt={track.nombreAlbum || track.titulo}
@@ -15,9 +37,10 @@ function TrackCard({ track, esEstaCancion, reproduciendo, silenciado, onTogglePl
                     e.currentTarget.src = "/img/not-found.jpg";
                 }}
             />
+            
+            
             <div className="info-cancion">
                 <h3>{track.titulo}</h3>
-                
                 <div className="subtitulo-cancion">
                     {track.esExplicita && (
                         <span className="etiqueta-explicita" title="Canción explícita">
@@ -26,36 +49,23 @@ function TrackCard({ track, esEstaCancion, reproduciendo, silenciado, onTogglePl
                     )}
                     <p>{artistas}</p>
                 </div>
-                
                 <p className="album-cancion">
                     {track.nombreAlbum}
                     {anio && ` (${anio})`}
                 </p>
-                
+                <p className="duracion-cancion">{track.duracion}</p>
             </div>
+            
             <div className="acciones-cancion">
-                {track.previewUrl ? (
-                    <>
-                        <button type="button" className="boton-secundario" onClick={() => onTogglePlay(track.previewUrl)}>
-                            {esEstaCancion && reproduciendo ? "Pausar" : "Reproducir preview"}
-                        </button>
-                        <button type="button" className="boton-secundario" onClick={() => onToggleMute(track.previewUrl)} disabled={!esEstaCancion}>
-                            {esEstaCancion && silenciado ? "Activar sonido" : "Silenciar"}
-                        </button>
-                    </>
-                ) : (
-                    <>
-                        <span className="espacio-boton" aria-hidden="true" />
-                        <span className="espacio-boton" aria-hidden="true" />
-                    </>
-                )}
-
-                {track.cancionSpotifyUrl ? (
-                    <a href={track.cancionSpotifyUrl} target="_blank" rel="noreferrer" className="boton-primario">
+                {track.cancionSpotifyUrl && (
+                    <a
+                        href={track.cancionSpotifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="boton-primario"
+                    >
                         Spotify
                     </a>
-                ) : (
-                    <span className="espacio-boton" aria-hidden="true" />
                 )}
             </div>
         </article>
@@ -63,56 +73,3 @@ function TrackCard({ track, esEstaCancion, reproduciendo, silenciado, onTogglePl
 }
 
 export default TrackCard;
-
-/* 
-<article className="tarjeta-cancion">
-            <div className="fila-cancion">
-                {track.imagenAlbumUrl && <img src={track.imagenAlbumUrl} alt={track.nombreAlbum || track.titulo} loading="lazy" />}
-                <div className="info-cancion">
-                    <h3>{track.titulo}</h3>
-                    {(track.esExplicita || artistas) && (
-                        <div className="subtitulo-cancion">
-                            {track.esExplicita && (
-                                <span className="etiqueta-explicita" title="Canción explícita">
-                                    E
-                                </span>
-                            )}
-                            {artistas && <p>{artistas}</p>}
-                        </div>
-                    )}
-                </div>
-                <div className="acciones-cancion">
-                    {track.previewUrl ? (
-                        <>
-                            <button type="button" className="boton-secundario" onClick={() => onTogglePlay(track.previewUrl)}>
-                                {esEstaCancion && reproduciendo ? "Pausar" : "Reproducir preview"}
-                            </button>
-                            <button type="button" className="boton-secundario" onClick={() => onToggleMute(track.previewUrl)} disabled={!esEstaCancion}>
-                                {esEstaCancion && silenciado ? "Activar sonido" : "Silenciar"}
-                            </button>
-                        </>
-                    ) : (
-                        <>
-                            <span className="espacio-boton" aria-hidden="true" />
-                            <span className="espacio-boton" aria-hidden="true" />
-                        </>
-                    )}
-
-                    {track.cancionSpotifyUrl ? (
-                        <a href={track.cancionSpotifyUrl} target="_blank" rel="noreferrer" className="boton-secundario">
-                            Spotify
-                        </a>
-                    ) : (
-                        <span className="espacio-boton" aria-hidden="true" />
-                    )}
-
-                    <button type="button" className="boton-secundario" onClick={onToggleInfo}>
-                        {expandida ? "Ocultar datos" : "Más datos"}
-                    </button>
-                </div>
-            </div>
-
-            
-        </article>
-
-*/
