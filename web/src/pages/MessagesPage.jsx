@@ -8,6 +8,7 @@ function MessagesPage() {
     const [estado, setEstado] = useState("todos");
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
+    const [actualizandoId, setActualizandoId] = useState(null);
 
     useEffect(() => {
         const fetchMensajes = async () => {
@@ -46,6 +47,7 @@ function MessagesPage() {
         if (!consulta) return;
 
         const nuevoEstado = consulta.estado === "pendiente" ? "resuelta" : "pendiente";
+        setActualizandoId(consulta._id);
         setError("");
 
         try {
@@ -65,28 +67,22 @@ function MessagesPage() {
             if (!res.ok) {
                 throw new Error(data.message || "No se pudo actualizar la consulta.");
             }
-            setMensajes((prev) =>
-                prev.map((item) =>
-                    item._id === consulta._id ? { ...item, estado: data.estado ?? nuevoEstado } : item,
-                ),
-            );
+            setMensajes((prev) => prev.map((item) => (item._id === consulta._id ? { ...item, estado: data.estado ?? nuevoEstado } : item)));
         } catch (err) {
             setError(err.message);
+        } finally {
+            setActualizandoId(null);
         }
     };
-    
-    const mensajesVisibles = mensajes.filter(
-        (mensaje) => estado === "todos" || mensaje.estado === estado,
-    );
-    
+
+    const mensajesVisibles = mensajes.filter((mensaje) => estado === "todos" || mensaje.estado === estado);
 
     return (
         <section id="contenedor-mensajes">
             <div className="cabecera-mensajes">
                 <h1>Consultas recibidas</h1>
                 <label className="filtro-estado">
-                    Estado
-                    <select value={estado} onChange={handleChange}>
+                    <select className="select-filtro-estado" value={estado} onChange={handleChange}>
                         <option value="todos">Todas</option>
                         <option value="pendiente">Pendientes</option>
                         <option value="resuelta">Resueltas</option>
@@ -102,16 +98,14 @@ function MessagesPage() {
                     {error}
                 </h2>
             )}
-            {!cargando && !error && mensajesVisibles.length === 0 && (
-                <h2 className="mensaje-estado">No hay consultas para mostrar</h2>
-            )}
+            {!cargando && !error && mensajesVisibles.length === 0 && <h2 className="mensaje-estado">No hay consultas para mostrar</h2>}
             <div className="lista-consultas">
                 {mensajesVisibles.map((mensaje) => (
                     <article className="tarjeta-consulta" key={mensaje._id}>
-                        
                         <h2>{mensaje.nombre}</h2>
                         <p className="detalles-mensaje">
-                            <a href={`mailto:${mensaje.correo}`}>{mensaje.correo}</a> - 
+                            <a href={`mailto:${mensaje.correo}`}>{mensaje.correo}</a>
+                            {" - "}
                             <time dateTime={mensaje.createdAt}>
                                 {new Date(mensaje.createdAt).toLocaleString("es-AR", {
                                     timeZone: "America/Argentina/Buenos_Aires",
@@ -125,16 +119,14 @@ function MessagesPage() {
                                 })}
                             </time>
                         </p>
-                        <p>{mensaje.mensaje}</p>
-                        
+                        <p className="texto-consulta">{mensaje.mensaje}</p>
+
                         <div className="pie-consulta">
-                            <p className="estado-mensaje">{mensaje.estado}</p>
-                            <button className="boton-secundario" type="button" onClick={(event) => handleChange(event, mensaje)}>
-                                Marcar como {mensaje.estado === "pendiente" ? "resuelta" : "pendiente"}
+                            <p className={`estado-consulta estado-consulta--${mensaje.estado}`}>{mensaje.estado}</p>
+                            <button className="boton-secundario" type="button" disabled={actualizandoId === mensaje._id} onClick={(event) => handleChange(event, mensaje)}>
+                                {actualizandoId === mensaje._id ? "Guardando..." : `Marcar como ${mensaje.estado === "pendiente" ? "resuelta" : "pendiente"}`}
                             </button>
                         </div>
-                        
-                        
                     </article>
                 ))}
             </div>

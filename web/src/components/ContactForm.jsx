@@ -39,7 +39,7 @@ function ContactForm() {
                 setEnviado(false);
             }, 5000);
         } catch (err) {
-            console.error("Error al enviar el mensjae:", err);
+            console.error("Error al enviar el mensaje:", err);
             setError(err.message);
         } finally {
             setEnviando(false);
@@ -56,7 +56,7 @@ function ContactForm() {
                 <input type="email" id="correo" name="correo" required value={formData.correo} onChange={handleChange} />
 
                 <label htmlFor="mensaje">Tu Consulta / Feedback</label>
-                <textarea name="mensaje" id="" rows="5" minLength="15" required value={formData.mensaje} onChange={handleChange}></textarea>
+                <textarea name="mensaje" id="mensaje" rows="5" minLength="15" required value={formData.mensaje} onChange={handleChange}></textarea>
 
                 <button type="submit" className="boton-primario" disabled={enviando}>
                     {enviando ? "Enviando..." : "Enviar Mensaje"}

@@ -85,7 +85,7 @@ function PlaylistForm() {
 
             setEnviado(true);
         } catch (err) {
-            console.error("Error al crear/modificar un producto:", err);
+            console.error("Error al crear/modificar una playlist:", err);
             setError(err.message);
         } finally {
             setEnviando(false);

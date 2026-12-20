@@ -58,12 +58,15 @@ function PlaylistDetailPage() {
     }, [reproduciendo, trackActual?.titulo]);
     
     useEffect(() => {
+        const audio = audioRef.current;
+
         return () => {
-            if (audioRef.current) {
-                audioRef.current.pause();
+            if (audio) {
+                audio.pause();
             }
         };
     }, []);
+
 
     async function handleTogglePlay(previewUrl) {
         const audio = audioRef.current;

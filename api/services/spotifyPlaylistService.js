@@ -126,6 +126,7 @@ function normalizarPlaylistSpotify(playlist, items = [], idPlaylistSpotify = "")
             idCancionSpotify: track.id || "",
             titulo: track.name,
             artistas: track.artists.map((artista) => artista.name).filter(Boolean),
+            duracion: track.durationFormatted || "",
             nombreAlbum: track.album?.name || "",
             imagenAlbumUrl: track.album?.images?.[0]?.url || "",
             cancionSpotifyUrl: track.external_urls?.spotify || "",

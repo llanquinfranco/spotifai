@@ -1044,115 +1044,133 @@ footer small {
     max-width: 1200px;
     width: calc(100% - 48px);
     margin: 24px auto 48px;
-    box-sizing: border-box;
 }
 
 .cabecera-mensajes {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 18px;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
     flex-wrap: wrap;
-}
-
-.cabecera-mensajes h1 {
-    margin: 0;
 }
 
 .filtro-estado {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.65rem;
     color: var(--color-text-muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.select-filtro-estado {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--color-button);
+    color: var(--color-text-main);
+    border: 2px solid var(--color-button-hover);
+    border-radius: 35px;
+    min-height: 45px;
+    padding: 0 20px;
+    text-align: center;
+    text-align-last: center;
+    font-family: var(--font-body);
     font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.select-filtro-estado option {
+    text-align: left;
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+}
+
+.select-filtro-estado:hover,
+.select-filtro-estado:focus {
+    outline: none;
+    background-color: var(--color-button-hover);
+    border-color: var(--color-primary);
 }
 
 .lista-consultas {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: grid;
+    gap: 1rem;
 }
 
 .tarjeta-consulta {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px 18px;
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.25rem 1.4rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 10px;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    border-radius: 14px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .tarjeta-consulta:hover {
     background-color: var(--color-surface-elevated);
+    border-color: var(--color-button-hover);
+    transform: translateY(-2px);
 }
 
+.tarjeta-consulta h2 {
+    font-size: 1.15rem;
+}
 
 .detalles-mensaje {
     color: var(--color-text-muted);
+    font-size: 0.9rem;
 }
 
-.encabezado-consulta {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.autor-consulta {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    flex-wrap: wrap;
-    min-width: 0;
-}
-
-.autor-consulta h2 {
-    margin: 0;
-    font-size: 1rem;
-}
-
-.autor-consulta a {
-    color: var(--color-text-muted);
-    font-size: 0.88rem;
-    text-decoration: none;
-}
-
-.autor-consulta a:hover {
+.detalles-mensaje a:hover {
+    color: var(--color-primary);
     text-decoration: underline;
 }
 
-.encabezado-consulta time {
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-    flex-shrink: 0;
-}
-
 .texto-consulta {
-    margin: 0;
-    color: var(--color-text-main);
-    font-size: 0.92rem;
-    line-height: 1.45;
+    line-height: 1.6;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .pie-consulta {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding-top: 8px;
-    border-top: 1px solid var(--color-border);
+    justify-content: space-between;
+    gap: 0.85rem 1rem;
     flex-wrap: wrap;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--color-border);
 }
 
-.estado-mensaje {
+.estado-consulta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 0 20px;
+    border-radius: 35px;
+    font-size: 0.9rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+    border: 2px solid transparent;
+}
+
+.estado-consulta--pendiente {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-primary);
     color: var(--color-primary);
 }
+
+.estado-consulta--resuelta {
+    background-color: var(--color-button);
+    border-color: var(--color-button-hover);
+    color: var(--color-text-muted);
+}
+
 
 
