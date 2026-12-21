@@ -431,8 +431,7 @@ footer small {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
-    width: 70%;
-    max-width: 1100px;
+    width: 80%;
     margin: 0 auto 48px;
     padding: 0 20px;
     box-sizing: border-box;
@@ -449,7 +448,7 @@ footer small {
     flex-direction: column;
     gap: 14px;
     background-color: var(--color-surface);
-    border: 1px solid var(--color-primary-hover);
+    border: 1px solid var(--color-primary);
     border-radius: 16px;
     padding: 16px;
     box-sizing: border-box;
@@ -457,7 +456,7 @@ footer small {
 
 #imagenes img {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 10px;
 }
@@ -466,6 +465,7 @@ footer small {
     margin: 0;
     color: var(--color-text-muted);
     line-height: 1.5;
+    text-align: center;
 }
 
 /* --- Playlist destacada (PlaylistFeaturedCard.jsx) --- */

@@ -19,7 +19,7 @@ function PlaylistDetailPage() {
     const audioRef = useRef(null);
     const [urlActiva, setUrlActiva] = useState(null);
     const [reproduciendo, setReproduciendo] = useState(false);
-    
+
     useEffect(() => {
         const fetchPlaylist = async () => {
             setCargando(true);
@@ -41,32 +41,31 @@ function PlaylistDetailPage() {
 
         fetchPlaylist();
     }, [id]);
-    
+
     const canciones = Array.isArray(playlist?.canciones) ? playlist.canciones : [];
     const trackActual = canciones.find((track) => track.previewUrl && track.previewUrl === urlActiva);
 
-    
     useEffect(() => {
-        if (reproduciendo && trackActual?.titulo) {
-            document.title = `SpotiFAI - ${trackActual.titulo}`;
+        const base = playlist?.nombre ? `${playlist.nombre} | SpotiFAI` : "Detalle de playlist | SpotiFAI";
+
+        if (reproduciendo && trackActual) {
+            const contexto = trackActual.artistas
+                ? `${trackActual.titulo} - ${trackActual.artistas}`
+                : trackActual.titulo;
+            document.title = `${contexto} | SpotiFAI`;
         } else {
-            document.title = "SpotiFAI";
+            document.title = base;
         }
-        return () => {
-            document.title = "SpotiFAI";
-        };
-    }, [reproduciendo, trackActual?.titulo]);
-    
+    }, [playlist?.nombre, trackActual, reproduciendo]);
+
     useEffect(() => {
         const audio = audioRef.current;
-
         return () => {
             if (audio) {
                 audio.pause();
             }
         };
     }, []);
-
 
     async function handleTogglePlay(previewUrl) {
         const audio = audioRef.current;
@@ -132,12 +131,12 @@ function PlaylistDetailPage() {
         );
     }
 
-    
-
     return (
         <section>
             <div id="cabecera-detalle">
-                <Link to={"/playlists"} className="volver-catalogo">← Volver a la biblioteca</Link>
+                <Link to={"/playlists"} className="volver-catalogo">
+                    ← Volver a la biblioteca
+                </Link>
                 {esAdmin && (
                     <div className="controles-admin">
                         {confirmando ? (
@@ -191,15 +190,7 @@ function PlaylistDetailPage() {
                         <div className="contenedor-canciones">
                             {canciones.map((track, index) => {
                                 const trackId = track.idCancionSpotify || index;
-                                return (
-                                    <TrackCard
-                                        key={trackId}
-                                        track={track}
-                                        esEstaCancion={Boolean(track.previewUrl) && urlActiva === track.previewUrl}
-                                        reproduciendo={reproduciendo}
-                                        onTogglePlay={handleTogglePlay}
-                                    />
-                                );
+                                return <TrackCard key={trackId} track={track} esEstaCancion={Boolean(track.previewUrl) && urlActiva === track.previewUrl} reproduciendo={reproduciendo} onTogglePlay={handleTogglePlay} />;
                             })}
                         </div>
                     )}

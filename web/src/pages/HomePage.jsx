@@ -36,7 +36,7 @@ function HomePage() {
                 <div className="hero-contenido">
                     <h1>Bienvenidos a SpotiFAI</h1>
                     <p>
-                        Descubrí nuestra página dedicada a la música. Aquí encontrarás todo lo que necesitas para disfrutar de tus canciones favoritas, con cualquier varidad que desees ¡Sumergite en el sonido y encuentra tu playlist
+                        Descubrí nuestra página dedicada a la música. Aquí encontrarás todo lo que necesitas para disfrutar de tus canciones favoritas, con cualquier variedad que desees ¡Sumergite en el sonido y encuentra tu playlist
                         favorita!
                     </p>
                     <Link to="/playlists" className="boton-primario">
@@ -47,7 +47,7 @@ function HomePage() {
 
             <section id="playlist-destacada">
                 <div id="cabecera-destacada">
-                    <h2>Playlist Destacada</h2>
+                    <h2>Playlist a Descubrir</h2>
                     <Link to={"/playlists"} className="boton-secundario">
                         Ver Todo
                     </Link>
@@ -72,16 +72,16 @@ function HomePage() {
             <section id="imagenes">
                 <h2>Descubrí las funcionalidades</h2>
                 <div>
-                    <img src="/img/ss1.png" alt="Catálogo de playlists en SpotiFAI" />
-                    <p>Explorá nuestro catálogo curado de playlists y encontrá música para cada momento, desde clásicos hasta lanzamientos recientes</p>
+                    <img src="/img/ss1.png" alt="Portada y recomendación de playlist en SpotiFAI" />
+                    <p>Descubrí una playlist distinta desde la portada y entrá directo a explorarla o abrirla en Spotify</p>
                 </div>
                 <div>
-                    <img src="/img/ss2.png" alt="Detalle de canciones en SpotiFAI" />
-                    <p>Consultá la información esencial de cada canción —artista, álbum, año de lanzamiento y duración— en una vista clara y ordenada</p>
+                    <img src="/img/ss2.png" alt="Catálogo de playlists en SpotiFAI" />
+                    <p>Explorá playlists por categoría y encontrá tu próximo sonido, desde clásicos hasta lanzamientos recientes</p>
                 </div>
                 <div>
-                    <img src="/img/ss3.png" alt="Reproductor de vista previa en SpotiFAI" />
-                    <p>Escuchá fragmentos de vista previa directamente desde el listado y abrí tus temas favoritos en Spotify en un clic</p>
+                    <img src="/img/ss3.png" alt="Detalle de canciones en SpotiFAI" />
+                    <p>Conocé cada playlist: artistas, álbumes, duración y acceso rápido a Spotify en una vista ordenada</p>
                 </div>
             </section>
         </>
