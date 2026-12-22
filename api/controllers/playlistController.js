@@ -1,10 +1,8 @@
 const asyncHandler = require("express-async-handler");
 const mongoose = require("mongoose");
 const Playlist = require("../models/Playlist");
-const {
-    extraerIdPlaylist,
-    resolverPlaylistSpotify,
-} = require("../services/spotifyPlaylistService");
+const { extraerIdPlaylist } = require("../services/spotifyPlaylistService");
+const { resolverPlaylistApify } = require("../services/apifyPlaylistService");
 
 const parsePositiveInteger = (value, fallback) => {
     const parsed = Number(value);
@@ -24,7 +22,8 @@ const getPlaylists = asyncHandler(async (req, res) => {
     const [playlists, total] = await Promise.all([
         Playlist.find()
             .select("-canciones")
-            .sort({ createdAt: -1 })
+            .sort({ nombre: 1, _id: 1 })
+            .collation({ locale: "es", strength: 1 })
             .skip(skip)
             .limit(limit),
         Playlist.countDocuments(),
@@ -85,26 +84,19 @@ const getPlaylistById = asyncHandler(async (req, res) => {
  *  @access  Privado (JWT)
  */
 const createPlaylist = asyncHandler(async (req, res) => {
-    const { nombre, descripcion = "", categoria, playlistSpotifyUrl } = req.body;
+    const { playlistSpotifyUrl, categoria } = req.body;
 
     // Validación preventiva antes de persistir
-    if (typeof nombre !== "string" || !nombre.trim()) {
-        return res.status(400).json({ message: "El nombre es obligatorio" });
-    }
-
-    if (typeof descripcion !== "string") {
-        return res.status(400).json({ message: "La descripción debe ser texto" });
-    }
-    
     if (typeof categoria !== "string" || !categoria.trim()) {
         return res.status(400).json({ message: "La categoría es obligatoria" });
     }
-    
+
     if (typeof playlistSpotifyUrl !== "string" || !playlistSpotifyUrl.trim()) {
         return res.status(400).json({ message: "La URL de Spotify es obligatoria" });
     }
     
-    const idPlaylistSpotify = extraerIdPlaylist(playlistSpotifyUrl.trim());
+    const urlLimpia = playlistSpotifyUrl.trim();
+    const idPlaylistSpotify = extraerIdPlaylist(urlLimpia);
     if (!idPlaylistSpotify) {
         return res.status(400).json({ message: "La URL de playlist de Spotify no es válida" });
     }
@@ -113,23 +105,45 @@ const createPlaylist = asyncHandler(async (req, res) => {
     if (existente) {
         return res.status(409).json({ message: "Esa playlist ya está cargada" });
     }
-
-    const datosSpotify = await resolverPlaylistSpotify(idPlaylistSpotify);
-    if (!Array.isArray(datosSpotify?.canciones) || datosSpotify.canciones.length === 0) {
+    
+    let datosApify;
+    try {
+        datosApify = await resolverPlaylistApify(urlLimpia);
+    } catch (error) {
+        console.error("Error creando playlist desde Apify:", error.message);
+        const status = [400, 500, 504].includes(error.status) ? error.status : 502;
+        const message =
+            status === 504
+                ? "Apify tardó demasiado en procesar la playlist. Probá de nuevo más tarde."
+                : status === 400
+                    ? error.message
+                    : "No se pudo importar la playlist desde Apify.";
+        return res.status(status).json({ message });
+    }
+    
+    if (!Array.isArray(datosApify?.canciones) || datosApify.canciones.length === 0) {
         return res.status(422).json({
-        message:
-            "Spotify no permitió obtener las canciones de esta playlist. La URL puede ser válida, pero el contenido no está disponible para esta aplicación",
+            message:
+                "Apify no devolvió canciones para esta playlist. Verificá que sea pública o tenga pistas disponibles.",
         });
     }
     
+    const idFinal = datosApify.idPlaylistSpotify || idPlaylistSpotify;
+    if (idFinal !== idPlaylistSpotify) {
+        const duplicadaPorId = await Playlist.exists({ idPlaylistSpotify: idFinal });
+        if (duplicadaPorId) {
+            return res.status(409).json({ message: "Esa playlist ya está cargada" });
+        }
+    }
+    
     const nuevaPlaylist = await Playlist.create({
-        idPlaylistSpotify: datosSpotify.idPlaylistSpotify,
-        nombre: nombre.trim(),
-        descripcion: descripcion.trim(),
+        idPlaylistSpotify: idFinal,
+        nombre: datosApify.nombre,
+        descripcion: datosApify.descripcion || "",
         categoria: categoria.trim(),
-        imagenPlaylistUrl: datosSpotify.imagenPlaylistUrl || "",
-        playlistSpotifyUrl: playlistSpotifyUrl.trim(),
-        canciones: datosSpotify.canciones,
+        imagenPlaylistUrl: datosApify.imagenPlaylistUrl || "",
+        playlistSpotifyUrl: urlLimpia,
+        canciones: datosApify.canciones,
     });
     res.status(201).json(nuevaPlaylist);
 });

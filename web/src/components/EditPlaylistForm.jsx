@@ -10,22 +10,17 @@ const FORM_VACIO = {
     playlistSpotifyUrl: "",
 };
 
-function PlaylistForm() {
+function EditPlaylistForm() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const esEdicion = Boolean(id);
     const { token } = useContext(AuthContext);
     const [enviado, setEnviado] = useState(false);
     const [form, setForm] = useState(FORM_VACIO);
-    const [cargando, setCargando] = useState(esEdicion);
+    const [cargando, setCargando] = useState(true);
     const [enviando, setEnviando] = useState(false);
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        if (!esEdicion) {
-            setTimeout(() => setForm(FORM_VACIO), 0);
-            return;
-        }
 
         const fetchPlaylist = async () => {
             setCargando(true);
@@ -51,7 +46,7 @@ function PlaylistForm() {
         };
 
         fetchPlaylist();
-    }, [id, esEdicion]);
+    }, [id]);
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -67,22 +62,22 @@ function PlaylistForm() {
         setEnviado(false);
         setEnviando(true);
         try {
-            // Definimos dinámicamente si es un POST (crear) o PUT (editar)
-            const url = esEdicion ? `${API_URL}/api/playlists/${id}` : `${API_URL}/api/playlists`;
-            const method = esEdicion ? "PUT" : "POST";
-            const res = await fetch(url, {
-                method,
+            const res = await fetch(`${API_URL}/api/playlists/${id}`, {
+                method: "PUT",
                 headers: {
                     Authorization: `Bearer ${token}`,
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(form),
+                body: JSON.stringify({
+                    nombre: form.nombre,
+                    descripcion: form.descripcion,
+                    categoria: form.categoria,
+                }),
             });
             const data = await res.json();
             if (!res.ok) {
-                throw new Error(data.message || (esEdicion ? "No se pudo actualizar la playlist" : "No se pudo crear la playlist"));
+                throw new Error(data.message || "No se pudo actualizar la playlist");
             }
-
             setEnviado(true);
         } catch (err) {
             console.error("Error al crear/modificar una playlist:", err);
@@ -104,14 +99,22 @@ function PlaylistForm() {
                 <label htmlFor="categoria">Categoría</label>
                 <input id="categoria" name="categoria" value={form.categoria} onChange={handleChange} maxLength={60} />
 
-                <label htmlFor="playlistSpotifyUrl">URL de playlist en Spotify</label>
-                <input id="playlistSpotifyUrl" name="playlistSpotifyUrl" type="url" className={esEdicion ? "input-bloqueado" : undefined} value={form.playlistSpotifyUrl} onChange={handleChange} required={!esEdicion} readOnly={esEdicion} aria-readonly={esEdicion} placeholder="https://open.spotify.com/playlist/..." />
+                <label htmlFor="playlistSpotifyUrl">URL de Playlist en Spotify</label>
+                <input
+                    id="playlistSpotifyUrl"
+                    name="playlistSpotifyUrl"
+                    type="url"
+                    className="input-bloqueado"
+                    value={form.playlistSpotifyUrl}
+                    readOnly
+                    aria-readonly="true"
+                />
 
-                {esEdicion && <small>La URL no se puede modificar al editar. Para cambiar de playlist, creá una nueva</small>}
+                <small>La URL no se puede modificar al editar. Para cambiar de playlist, creá una nueva</small>
 
                 <div className="acciones-formulario">
                     <button className="boton-primario" type="submit" disabled={cargando || enviando}>
-                        {cargando ? "Cargando playlist..." : enviando ? "Guardando..." : esEdicion ? "Guardar Cambios" : "Crear Playlist"}
+                        {cargando ? "Cargando playlist..." : enviando ? "Guardando..." : "Guardar Cambios"}
                     </button>
                     <Link className="boton-secundario" to="/playlists">
                         Cancelar
@@ -120,7 +123,7 @@ function PlaylistForm() {
             </form>
             {enviado && (
                 <>
-                    <h2 className="mensaje-estado">{esEdicion ? "¡La playlist se actualizó correctamente!" : "¡La playlist se creó correctamente!"}</h2>
+                    <h2 className="mensaje-estado">¡La playlist se actualizó correctamente!</h2>
                     <button type="button" className="boton-secundario" onClick={() => navigate("/playlists")}>
                         Volver al catálogo
                     </button>
@@ -128,7 +131,7 @@ function PlaylistForm() {
             )}
             {error && (
                 <h2 className="mensaje-estado">
-                    {esEdicion ? "Error al actualizar la playlist:" : "Error al crear la playlist:"}
+                    Error al actualizar la playlist:
                     <br />
                     {error}
                 </h2>
@@ -137,4 +140,4 @@ function PlaylistForm() {
     );
 }
 
-export default PlaylistForm;
+export default EditPlaylistForm;
