@@ -1,7 +1,16 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
 
-export default function ActionButton({ title, onPress, variant = "primary", disabled = false, loading = false, style, textStyle }) {
+export default function ActionButton({
+    title,
+    onPress,
+    variant = "primary",
+    disabled = false,
+    loading = false,
+    style,
+    textStyle,
+}) {
     const isSecondary = variant === "secondary";
     const isBlocked = disabled || loading;
 
@@ -17,43 +26,46 @@ export default function ActionButton({ title, onPress, variant = "primary", disa
                 style,
             ]}
         >
-            {loading ? (
-                <ActivityIndicator
-                    size="small"
-                    color={isSecondary ? colors.textMain : colors.background}
-                />
-            ) : (
-                <Text
-                    numberOfLines={1}
-                    style={[
-                        styles.text,
-                        isSecondary ? styles.secondaryText : styles.primaryText,
-                        isBlocked && styles.disabledText,
-                        textStyle,
-                    ]}
-                >
-                    {title}
-                </Text>
-            )}
+            {({ pressed }) =>
+                loading ? (
+                    <ActivityIndicator
+                        size="small"
+                        color={isSecondary ? colors.textMain : colors.background}
+                    />
+                ) : (
+                    <Text
+                        numberOfLines={1}
+                        style={[
+                            styles.text,
+                            isSecondary ? styles.secondaryText : styles.primaryText,
+                            pressed && !isBlocked && !isSecondary && styles.primaryPressedText,
+                            isBlocked && styles.disabledText,
+                            textStyle,
+                        ]}
+                    >
+                        {title}
+                    </Text>
+                )
+            }
         </Pressable>
     );
 }
-    
+
 const styles = StyleSheet.create({
     base: {
         minHeight: 45,
         paddingHorizontal: 20,
         borderRadius: 35,
-        alignItems: 'center',
-        justifyContent: 'center',
+        alignItems: "center",
+        justifyContent: "center",
         borderWidth: 2,
     },
     text: {
+        fontFamily: fonts.bodyBold,
         fontSize: 14,
-        fontWeight: '700',
-        textTransform: 'uppercase',
+        textTransform: "uppercase",
         letterSpacing: 0.6,
-        textAlign: 'center',
+        textAlign: "center",
     },
     primary: {
         backgroundColor: colors.primary,
@@ -62,6 +74,9 @@ const styles = StyleSheet.create({
     primaryPressed: {
         backgroundColor: colors.background,
         borderColor: colors.primaryHover,
+    },
+    primaryPressedText: {
+        color: colors.primary,
     },
     primaryDisabled: {
         backgroundColor: colors.disabledBg,

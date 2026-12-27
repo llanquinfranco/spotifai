@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import * as SecureStore from "expo-secure-store";
 import { jwtDecode } from "jwt-decode";
 import { AuthContext } from "./AuthContext";
-import { API_URL } from "../services/api.js";
+import { API_URL, parseJsonSafe } from "../services/api.js";
 
 const TOKEN_KEY = "authToken";
 
@@ -50,7 +50,7 @@ export const AuthProvider = ({ children }) => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password }),
         });
-        const data = await res.json();
+        const data = await parseJsonSafe(res);
         if (!res.ok) {
             throw new Error(data.message || "No se pudo iniciar sesión");
         }

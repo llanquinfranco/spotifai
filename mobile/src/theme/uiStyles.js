@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { fonts } from "./fonts";
 import { colors } from "./colors";
 
 export const uiStyles = StyleSheet.create({
@@ -19,30 +20,32 @@ export const uiStyles = StyleSheet.create({
         gap: 16,
     },
     body: {
-        color: colors.textMain,
+        fontFamily: fonts.body,
         fontSize: 15,
-        lineHeight: 22,
+        lineHeight: 24,
+        color: colors.textMain,
     },
     title: {
-        color: colors.textMain,
+        fontFamily: fonts.titleBold,
         fontSize: 26,
-        fontWeight: "700",
-        letterSpacing: -0.4,
+        letterSpacing: -0.52,
+        color: colors.textMain,
     },
     subtitle: {
+        fontFamily: fonts.titleSemiBold,
+        fontSize: 18,
         color: colors.textMain,
-        fontSize: 15,
-        fontWeight: "700",
-        letterSpacing: -0.4,
     },
     muted: {
+        fontFamily: fonts.body,
+        lineHeight: 21,
         color: colors.textMuted,
         fontSize: 14,
-        lineHeight: 20,
     },
     category: {
+        fontFamily: fonts.bodyBold,
+        fontSize: 13,
         color: colors.primary,
-        fontSize: 12,
         fontWeight: "700",
         textTransform: "uppercase",
         letterSpacing: 0.8,

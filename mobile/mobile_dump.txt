@@ -1,0 +1,1964 @@
+=== ESTRUCTURA DE ARCHIVOS (mobile) ===
+.env.example (39 bytes)
+.gitignore (445 bytes)
+app.json (781 bytes)
+assets\icons\down-chevron.svg (614 bytes)
+assets\icons\eye-closed.svg (1707 bytes)
+assets\icons\eye-open.svg (603 bytes)
+assets\icons\iconofai.ico (16958 bytes)
+assets\icons\iconofaigrande.png (9329 bytes)
+assets\icons\not-preview.svg (945 bytes)
+assets\icons\pause.svg (317 bytes)
+assets\icons\play.svg (441 bytes)
+assets\icons\user.svg (825 bytes)
+assets\img\hero-banner.webp (1285742 bytes)
+assets\img\not-found.jpg (25205 bytes)
+assets\img\ss1.png (417390 bytes)
+assets\img\ss2.png (592970 bytes)
+assets\img\ss3.png (141148 bytes)
+LICENSE (1106 bytes)
+package.json (920 bytes)
+src\app\(tabs)\_layout.jsx (940 bytes)
+src\app\(tabs)\contacto.jsx (279 bytes)
+src\app\(tabs)\faq.jsx (270 bytes)
+src\app\(tabs)\index.jsx (7757 bytes)
+src\app\(tabs)\playlists.jsx (282 bytes)
+src\app\_layout.jsx (2307 bytes)
+src\app\admin\_layout.jsx (0 bytes)
+src\app\admin\consultas.jsx (0 bytes)
+src\app\admin\crear-playlist.jsx (0 bytes)
+src\app\admin\editar-playlist\[id].jsx (0 bytes)
+src\app\login.jsx (0 bytes)
+src\app\playlists\[id].jsx (0 bytes)
+src\app\playlists\_layout.jsx (0 bytes)
+src\components\ActionButton.jsx (3108 bytes)
+src\components\BaseForm.jsx (2236 bytes)
+src\components\ContactForm.jsx (5471 bytes)
+src\components\CreatePlaylistForm.jsx (5600 bytes)
+src\components\EditPlaylistForm.jsx (7889 bytes)
+src\components\Footer.jsx (1079 bytes)
+src\components\PlaylistCard.jsx (3151 bytes)
+src\components\PlaylistFeaturedCard.jsx (4236 bytes)
+src\components\StatusMessage.jsx (414 bytes)
+src\components\TrackCard.jsx (6831 bytes)
+src\contexts\AuthContext.js (91 bytes)
+src\contexts\AuthProvider.jsx (2634 bytes)
+src\contexts\PlayerContext.js (0 bytes)
+src\contexts\PlayerContext.jsx (0 bytes)
+src\services\api.js (328 bytes)
+src\theme\colors.js (616 bytes)
+src\theme\fonts.js (233 bytes)
+src\theme\uiStyles.js (1280 bytes)
+
+========================================
+=== package.json ===
+========================================
+{
+  "name": "mobile",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
+    "@expo/metro-runtime": "~58.0.19",
+    "expo": "~58.1.4",
+    "expo-audio": "~58.0.12",
+    "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-splash-screen": "~58.0.16",
+    "expo-status-bar": "~58.0.6",
+    "jwt-decode": "^4.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "^0.21.4"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "private": true
+}
+
+
+========================================
+=== app.json ===
+========================================
+{
+  "expo": {
+    "name": "SpotiFAI",
+    "slug": "spotifai",
+    "scheme": "spotifai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-audio",
+      "expo-font",
+      "expo-splash-screen"
+    ]
+  }
+}
+
+
+========================================
+=== src\app\(tabs)\_layout.jsx ===
+========================================
+import React from "react";
+import { Tabs } from "expo-router";
+import { colors } from "../../theme/colors";
+
+export default function TabsLayout() {
+    return (
+        <Tabs
+            screenOptions={{
+                headerShown: true,
+                sceneStyle: { backgroundColor: colors.background },
+                tabBarStyle: {
+                    backgroundColor: colors.header,
+                    borderTopColor: colors.border,
+                },
+                tabBarActiveTintColor: colors.primary,
+                tabBarInactiveTintColor: colors.textMuted,
+            }}
+        >
+            <Tabs.Screen name="index" options={{ title: "Inicio" }} />
+            <Tabs.Screen name="playlists" options={{ title: "Playlists" }} />
+            <Tabs.Screen name="faq" options={{ title: "FAQ" }} />
+            <Tabs.Screen name="contacto" options={{ title: "Contacto" }} />
+        </Tabs>
+    );
+}
+
+
+========================================
+=== src\app\(tabs)\contacto.jsx ===
+========================================
+import { Text, View } from "react-native";
+import { uiStyles } from "../../theme/uiStyles";
+
+export default function ContactScreen() {
+    return (
+        <View style={uiStyles.screen}>
+            <Text style={uiStyles.title}>Contacto</Text>
+        </View>
+    );
+}
+
+
+========================================
+=== src\app\(tabs)\faq.jsx ===
+========================================
+import { Text, View } from "react-native";
+import { uiStyles } from "../../theme/uiStyles";
+
+export default function FaqScreen() {
+    return (
+        <View style={uiStyles.screen}>
+            <Text style={uiStyles.title}>FAQ</Text>
+        </View>
+    );
+}
+
+
+========================================
+=== src\app\(tabs)\index.jsx ===
+========================================
+import { useCallback, useEffect, useState } from "react";
+import {
+    Image,
+    ImageBackground,
+    RefreshControl,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
+import { router } from "expo-router";
+import { API_URL, parseJsonSafe } from "../../services/api.js";
+import PlaylistFeaturedCard from "../../components/PlaylistFeaturedCard";
+import ActionButton from "../../components/ActionButton";
+import StatusMessage from "../../components/StatusMessage";
+import { colors } from "../../theme/colors";
+import { fonts } from "../../theme/fonts";
+import { uiStyles } from "../../theme/uiStyles";
+
+const funcionalidades = [
+    {
+        imagen: require("../../../assets/img/ss1.png"),
+        descripcion: "Portada y recomendación de playlist en SpotiFAI",
+        texto: "Descubrí una playlist distinta desde la portada y entrá directo a explorarla o abrirla en Spotify",
+    },
+    {
+        imagen: require("../../../assets/img/ss2.png"),
+        descripcion: "Catálogo de playlists en SpotiFAI",
+        texto: "Explorá playlists por categoría y encontrá tu próximo sonido, desde clásicos hasta lanzamientos recientes",
+    },
+    {
+        imagen: require("../../../assets/img/ss3.png"),
+        descripcion: "Detalle de canciones en SpotiFAI",
+        texto: "Conocé cada playlist: artistas, álbumes, duración y acceso rápido a Spotify en una vista ordenada",
+    },
+];
+
+export default function HomeScreen() {
+    const [playlist, setPlaylist] = useState(null);
+    const [cargando, setCargando] = useState(true);
+    const [refrescando, setRefrescando] = useState(false);
+    const [error, setError] = useState(null);
+
+    const fetchPlaylist = useCallback(async ({ esRefresh = false } = {}) => {
+        if (esRefresh) setRefrescando(true);
+        else setCargando(true);
+        setError(null);
+        try {
+            const res = await fetch(`${API_URL}/api/playlists/random`);
+            const data = await parseJsonSafe(res);
+            if (!res.ok) {
+                throw new Error(data.message || "No se pudo cargar la playlist destacada");
+            }
+            setPlaylist(data);
+        } catch (err) {
+            console.error("Error al cargar la playlist destacada:", err);
+            setError(err.message);
+        } finally {
+            setCargando(false);
+            setRefrescando(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        fetchPlaylist();
+    }, [fetchPlaylist]);
+
+    return (
+        <ScrollView
+            style={uiStyles.screen}
+            contentContainerStyle={styles.contenido}
+            refreshControl={
+                <RefreshControl
+                    refreshing={refrescando}
+                    onRefresh={() => fetchPlaylist({ esRefresh: true })}
+                    tintColor={colors.primary}
+                    colors={[colors.primary]}
+                />
+            }
+        >
+            <ImageBackground
+                source={require("../../../assets/img/hero-banner.webp")}
+                style={styles.heroBanner}
+                resizeMode="cover"
+            >
+                <View style={styles.heroOverlay}>
+                    <View style={styles.heroContenido}>
+                        <Text style={styles.heroTitulo}>Bienvenidos a SpotiFAI</Text>
+                        <Text style={styles.heroTexto}>
+                            Descubrí nuestra página dedicada a la música. Aquí encontrarás todo lo que
+                            necesitas para disfrutar de tus canciones favoritas, con cualquier variedad que
+                            desees ¡Sumergite en el sonido y encuentra tu playlist favorita!
+                        </Text>
+                        <ActionButton
+                            title="Explorar playlists"
+                            onPress={() => router.push("/(tabs)/playlists")}
+                        />
+                    </View>
+                </View>
+            </ImageBackground>
+
+            <View style={styles.playlistDestacada}>
+                <View style={styles.cabeceraDestacada}>
+                    <Text style={styles.subtituloSeccion}>Playlist a Descubrir</Text>
+                    <ActionButton
+                        title="Ver Todo"
+                        variant="secondary"
+                        onPress={() => router.push("/(tabs)/playlists")}
+                    />
+                </View>
+
+                <View style={styles.contenedorDestacada}>
+                    {cargando ? (
+                        <StatusMessage texto="Cargando playlist destacada..." />
+                    ) : error ? (
+                        <StatusMessage texto={`Error al cargar playlist destacada:\n${error}`} />
+                    ) : playlist ? (
+                        <PlaylistFeaturedCard playlist={playlist} />
+                    ) : (
+                        <StatusMessage texto="Todavía no hay playlists en la biblioteca." />
+                    )}
+                </View>
+            </View>
+
+            <View style={styles.imagenes}>
+                <Text style={styles.subtituloSeccion}>Descubrí las funcionalidades</Text>
+                {funcionalidades.map((item) => (
+                    <View key={item.descripcion} style={styles.captura}>
+                        <Image
+                            source={item.imagen}
+                            accessibilityLabel={item.descripcion}
+                            style={styles.capturaImagen}
+                        />
+                        <Text style={styles.capturaTexto}>{item.texto}</Text>
+                    </View>
+                ))}
+            </View>
+        </ScrollView>
+    );
+}
+
+const styles = StyleSheet.create({
+    contenido: {
+        paddingBottom: 32,
+    },
+    heroBanner: {
+        width: "100%",
+        minHeight: 300,
+        backgroundColor: colors.background,
+    },
+    heroOverlay: {
+        flex: 1,
+        backgroundColor: "rgba(0, 0, 0, 0.72)",
+        paddingHorizontal: 20,
+        paddingVertical: 32,
+        justifyContent: "center",
+    },
+    heroContenido: {
+        alignItems: "flex-start",
+        gap: 18,
+    },
+    heroTitulo: {
+        fontFamily: fonts.titleBold,
+        fontSize: 34,
+        lineHeight: 39,
+        letterSpacing: -0.68,
+        color: colors.textMain,
+    },
+    heroTexto: {
+        fontFamily: fonts.body,
+        fontSize: 16,
+        lineHeight: 24,
+        color: colors.textMain,
+    },
+    playlistDestacada: {
+        paddingHorizontal: 16,
+        paddingTop: 28,
+        paddingBottom: 12,
+        gap: 18,
+    },
+    cabeceraDestacada: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 12,
+    },
+    subtituloSeccion: {
+        fontFamily: fonts.titleBold,
+        fontSize: 22,
+        letterSpacing: -0.44,
+        color: colors.textMain,
+        flexShrink: 1,
+    },
+    contenedorDestacada: {
+        width: "100%",
+    },
+    imagenes: {
+        paddingHorizontal: 16,
+        paddingTop: 24,
+        gap: 18,
+    },
+    captura: {
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.primary,
+        borderRadius: 16,
+        padding: 16,
+        gap: 14,
+    },
+    capturaImagen: {
+        width: "100%",
+        aspectRatio: 16 / 9,
+        borderRadius: 10,
+        resizeMode: "cover",
+    },
+    capturaTexto: {
+        fontFamily: fonts.body,
+        fontSize: 14,
+        lineHeight: 21,
+        color: colors.textMuted,
+        textAlign: "center",
+    },
+});
+
+
+========================================
+=== src\app\(tabs)\playlists.jsx ===
+========================================
+import { Text, View } from "react-native";
+import { uiStyles } from "../../theme/uiStyles";
+
+export default function PlaylistsScreen() {
+    return (
+        <View style={uiStyles.screen}>
+            <Text style={uiStyles.title}>Playlists</Text>
+        </View>
+    );
+}
+
+
+========================================
+=== src\app\_layout.jsx ===
+========================================
+import { useEffect } from "react";
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import * as SplashScreen from "expo-splash-screen";
+import { useFonts } from "expo-font";
+import {
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_700Bold,
+} from "@expo-google-fonts/plus-jakarta-sans";
+import { DMSans_600SemiBold, DMSans_700Bold } from "@expo-google-fonts/dm-sans";
+import { AuthProvider } from "../contexts/AuthProvider";
+import Footer from "../components/Footer";
+import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
+
+SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+    
+    const [fontsLoaded, fontError] = useFonts({
+        PlusJakartaSans_400Regular,
+        PlusJakartaSans_500Medium,
+        PlusJakartaSans_700Bold,
+        DMSans_600SemiBold,
+        DMSans_700Bold,
+    });
+
+    useEffect(() => {
+        if (fontsLoaded || fontError) {
+            SplashScreen.hideAsync();
+        }
+    }, [fontsLoaded, fontError]);
+
+    if (!fontsLoaded && !fontError) {
+        return null;
+    }
+    
+    return (
+        <SafeAreaProvider>
+            <AuthProvider>
+                <StatusBar style="light" />
+                <Stack
+                    screenOptions={{
+                        headerStyle: { backgroundColor: colors.header },
+                        headerTintColor: colors.textMain,
+                        headerTitleStyle: { fontFamily: fonts.titleBold },
+                        contentStyle: { backgroundColor: colors.background },
+                    }}
+                >
+                    <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                    <Stack.Screen name="playlists" options={{ headerShown: false }} />
+                    <Stack.Screen name="admin" options={{ headerShown: false }} />
+                    <Stack.Screen name="login" options={{ title: "Ingresar" }} />
+                    <Stack.Screen name="+not-found" options={{ title: "Página no encontrada" }} />
+                </Stack>
+                <Footer />
+            </AuthProvider>
+        </SafeAreaProvider>
+    );
+}
+
+
+========================================
+=== src\app\admin\_layout.jsx ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\app\admin\consultas.jsx ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\app\admin\crear-playlist.jsx ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\app\admin\editar-playlist\[id].jsx ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\app\login.jsx ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\app\playlists\[id].jsx ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\app\playlists\_layout.jsx ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\components\ActionButton.jsx ===
+========================================
+import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
+import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
+
+export default function ActionButton({
+    title,
+    onPress,
+    variant = "primary",
+    disabled = false,
+    loading = false,
+    style,
+    textStyle,
+}) {
+    const isSecondary = variant === "secondary";
+    const isBlocked = disabled || loading;
+
+    return (
+        <Pressable
+            onPress={onPress}
+            disabled={isBlocked}
+            style={({ pressed }) => [
+                styles.base,
+                isSecondary ? styles.secondary : styles.primary,
+                pressed && !isBlocked && (isSecondary ? styles.secondaryPressed : styles.primaryPressed),
+                isBlocked && (isSecondary ? styles.secondaryDisabled : styles.primaryDisabled),
+                style,
+            ]}
+        >
+            {({ pressed }) =>
+                loading ? (
+                    <ActivityIndicator
+                        size="small"
+                        color={isSecondary ? colors.textMain : colors.background}
+                    />
+                ) : (
+                    <Text
+                        numberOfLines={1}
+                        style={[
+                            styles.text,
+                            isSecondary ? styles.secondaryText : styles.primaryText,
+                            pressed && !isBlocked && !isSecondary && styles.primaryPressedText,
+                            isBlocked && styles.disabledText,
+                            textStyle,
+                        ]}
+                    >
+                        {title}
+                    </Text>
+                )
+            }
+        </Pressable>
+    );
+}
+
+const styles = StyleSheet.create({
+    base: {
+        minHeight: 45,
+        paddingHorizontal: 20,
+        borderRadius: 35,
+        alignItems: "center",
+        justifyContent: "center",
+        borderWidth: 2,
+    },
+    text: {
+        fontFamily: fonts.bodyBold,
+        fontSize: 14,
+        textTransform: "uppercase",
+        letterSpacing: 0.6,
+        textAlign: "center",
+    },
+    primary: {
+        backgroundColor: colors.primary,
+        borderColor: colors.primaryHover,
+    },
+    primaryPressed: {
+        backgroundColor: colors.background,
+        borderColor: colors.primaryHover,
+    },
+    primaryPressedText: {
+        color: colors.primary,
+    },
+    primaryDisabled: {
+        backgroundColor: colors.disabledBg,
+        borderColor: colors.disabledBg,
+    },
+    primaryText: {
+        color: colors.textMain,
+    },
+    secondary: {
+        backgroundColor: colors.button,
+        borderColor: colors.buttonHover,
+    },
+    secondaryPressed: {
+        backgroundColor: colors.buttonHover,
+        borderColor: colors.textMuted,
+    },
+    secondaryDisabled: {
+        opacity: 0.55,
+    },
+    secondaryText: {
+        color: colors.textMain,
+    },
+    disabledText: {
+        color: colors.disabledText,
+    },
+});
+
+
+
+========================================
+=== src\components\BaseForm.jsx ===
+========================================
+import { StyleSheet, View } from "react-native";
+import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
+
+export default function BaseForm({ children, style }) {
+    return (
+        <View style={[formStyles.container, style]}>
+            {children}
+        </View>
+    );
+}
+
+export const formStyles = StyleSheet.create({
+    container: {
+        width: "100%",
+        maxWidth: 620,
+        alignSelf: "center",
+        backgroundColor: colors.surface,
+        borderColor: colors.border,
+        borderWidth: 1,
+        borderRadius: 20,
+        paddingVertical: 22,
+        paddingHorizontal: 20,
+        gap: 16,
+    },
+    field: {
+        gap: 8,
+    },
+    label: {
+        fontFamily: fonts.bodyBold,
+        fontSize: 14,
+        color: colors.textMain,
+        textAlign: "left",
+    },
+    input: {
+        width: "100%",
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        backgroundColor: colors.button,
+        color: colors.textMain,
+        borderWidth: 1,
+        borderColor: "transparent",
+        borderRadius: 8,
+        fontFamily: fonts.body,
+        fontSize: 15,
+    },
+    inputFocused: {
+        borderColor: colors.textMain,
+        backgroundColor: colors.surfaceElevated,
+    },
+    multiline: {
+        minHeight: 116,
+        textAlignVertical: "top",
+    },
+    readonly: {
+        backgroundColor: colors.background,
+        color: colors.textMuted,
+    },
+    campoPassword: {
+        position: "relative",
+        justifyContent: "center",
+    },
+    inputPassword: {
+        paddingRight: 46,
+    },
+    botonTogglePassword: {
+        position: "absolute",
+        right: 8,
+        padding: 6,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    helperText: {
+        fontFamily: fonts.body,
+        fontSize: 12,
+        lineHeight: 18,
+        color: colors.textMuted,
+        textAlign: "center",
+    },
+    accionesFormulario: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 12,
+    },
+    submitButton: {
+        alignSelf: "center",
+    },
+});
+
+
+
+
+========================================
+=== src\components\ContactForm.jsx ===
+========================================
+import { useEffect, useRef, useState } from "react";
+import { Text, TextInput, View } from "react-native";
+import { API_URL, parseJsonSafe } from "../services/api.js";
+import ActionButton from "./ActionButton";
+import BaseForm, { formStyles } from "./BaseForm";
+import StatusMessage from "./StatusMessage";
+import { colors } from "../theme/colors";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export default function ContactForm() {
+    const [error, setError] = useState(null);
+    const [enviando, setEnviando] = useState(false);
+    const [enviado, setEnviado] = useState(false);
+    const [formData, setFormData] = useState({
+        nombre: "",
+        correo: "",
+        mensaje: "",
+    });
+    const timerRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (timerRef.current) clearTimeout(timerRef.current);
+        };
+    }, []);
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prevState) => ({
+            ...prevState,
+            [name]: value,
+        }));
+    };
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        setError(null);
+        
+        const nombre = formData.nombre.trim();
+        const correo = formData.correo.trim();
+        const mensaje = formData.mensaje.trim();
+
+        if (nombre.length < 8) {
+            setError("El nombre debe tener al menos 8 caracteres");
+            return;
+        }
+        if (!EMAIL_REGEX.test(correo)) {
+            setError("Ingresá un correo electrónico válido");
+            return;
+        }
+        if (mensaje.length < 15) {
+            setError("El mensaje debe tener al menos 15 caracteres");
+            return;
+        }
+        
+        setEnviando(true);
+        try {
+            const res = await fetch(`${API_URL}/api/messages`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.message || "No se pudo enviar el mensaje");
+            }
+            setEnviado(true);
+            setFormData({ nombre: "", correo: "", mensaje: "" });
+            timerRef.current = setTimeout(() => {
+                setEnviado(false);
+            }, 5000);
+        } catch (err) {
+            console.error("Error al enviar el mensaje:", err);
+            setError(err.message);
+        } finally {
+            setEnviando(false);
+        }
+    };
+
+    return (
+        <>
+            <BaseForm>
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>Nombre y Apellido</Text>
+                    <TextInput
+                        style={[formStyles.input, campoActivo === "nombre" && formStyles.inputFocused]}
+                        value={formData.nombre}
+                        onChangeText={(value) => handleChange("nombre", value)}
+                        onFocus={() => setCampoActivo("nombre")}
+                        onBlur={() => setCampoActivo(null)}
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>Correo Electrónico</Text>
+                    <TextInput
+                        style={[formStyles.input, campoActivo === "correo" && formStyles.inputFocused]}
+                        value={formData.correo}
+                        onChangeText={(value) => handleChange("correo", value)}
+                        onFocus={() => setCampoActivo("correo")}
+                        onBlur={() => setCampoActivo(null)}
+                        keyboardType="email-address"
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>Tu Consulta / Feedback</Text>
+                    <TextInput
+                        style={[
+                            formStyles.input,
+                            formStyles.multiline,
+                            campoActivo === "mensaje" && formStyles.inputFocused,
+                        ]}
+                        value={formData.mensaje}
+                        onChangeText={(value) => handleChange("mensaje", value)}
+                        onFocus={() => setCampoActivo("mensaje")}
+                        onBlur={() => setCampoActivo(null)}
+                        multiline
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <ActionButton
+                    title={enviando ? "Enviando..." : "Enviar Mensaje"}
+                    disabled={enviando}
+                    onPress={handleSubmit}
+                    style={formStyles.submitButton}
+                />
+            </BaseForm>
+
+            {enviado && (
+                <StatusMessage texto="¡Tu consulta fue enviada correctamente y ya la recibimos!" />
+            )}
+            {error && <StatusMessage texto={`Error al enviar tu consulta:\n${error}`} />}
+        </>
+    );
+}
+
+========================================
+=== src\components\CreatePlaylistForm.jsx ===
+========================================
+import { useContext, useState } from "react";
+import { Text, TextInput, View } from "react-native";
+import { router } from "expo-router";
+import { AuthContext } from "../contexts/AuthContext";
+import { API_URL, parseJsonSafe } from "../services/api.js";
+import ActionButton from "./ActionButton";
+import BaseForm, { formStyles } from "./BaseForm";
+import StatusMessage from "./StatusMessage";
+import { colors } from "../theme/colors";
+
+const FORM_VACIO = {
+    playlistSpotifyUrl: "",
+    categoria: "",
+};
+
+export default function CreatePlaylistForm() {
+    const { token, logout } = useContext(AuthContext);
+    const [enviado, setEnviado] = useState(false);
+    const [form, setForm] = useState(FORM_VACIO);
+    const [campoActivo, setCampoActivo] = useState(null);
+    const [enviando, setEnviando] = useState(false);
+    const [error, setError] = useState(null);
+
+    const handleChange = (name, value) => {
+        setForm((actual) => ({
+            ...actual,
+            [name]: value,
+        }));
+    };
+
+    const handleSubmit = async () => {
+        setError(null);
+        setEnviado(false);
+
+        const playlistSpotifyUrl = form.playlistSpotifyUrl.trim();
+        const categoria = form.categoria.trim();
+
+        if (!playlistSpotifyUrl) {
+            setError("La URL de Spotify es obligatoria");
+            return;
+        }
+        if (!categoria) {
+            setError("La categoría es obligatoria");
+            return;
+        }
+
+        setEnviando(true);
+        try {
+            const res = await fetch(`${API_URL}/api/playlists`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ playlistSpotifyUrl, categoria }),
+            });
+            if (res.status === 401) {
+                await logout();
+                return;
+            }
+            const data = await parseJsonSafe(res);
+            if (!res.ok) {
+                throw new Error(data.message || "No se pudo crear la playlist");
+            }
+            setEnviado(true);
+            setForm(FORM_VACIO);
+        } catch (err) {
+            console.error("Error al crear/modificar una playlist:", err);
+            setError(err.message);
+        } finally {
+            setEnviando(false);
+        }
+    };
+
+    return (
+        <>
+            <BaseForm>
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>URL de Playlist en Spotify</Text>
+                    <TextInput
+                        style={[
+                            formStyles.input,
+                            campoActivo === "playlistSpotifyUrl" && formStyles.inputFocused,
+                        ]}
+                        value={form.playlistSpotifyUrl}
+                        onChangeText={(value) => handleChange("playlistSpotifyUrl", value)}
+                        onFocus={() => setCampoActivo("playlistSpotifyUrl")}
+                        onBlur={() => setCampoActivo(null)}
+                        keyboardType="url"
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        placeholder="https://open.spotify.com/playlist/..."
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>Categoría</Text>
+                    <TextInput
+                        style={[formStyles.input, campoActivo === "categoria" && formStyles.inputFocused]}
+                        value={form.categoria}
+                        onChangeText={(value) => handleChange("categoria", value)}
+                        onFocus={() => setCampoActivo("categoria")}
+                        onBlur={() => setCampoActivo(null)}
+                        maxLength={60}
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <Text style={formStyles.helperText}>
+                    En playlists de más de 100 tracks, el importador solo incluye vista previa de audio en
+                    los primeros 100 temas; el resto se importa sin preview
+                </Text>
+
+                <View style={formStyles.accionesFormulario}>
+                    <ActionButton
+                        title={enviando ? "Importando desde Apify..." : "Importar Playlist"}
+                        disabled={enviando}
+                        loading={enviando}
+                        onPress={handleSubmit}
+                    />
+                    <ActionButton
+                        title="Cancelar"
+                        variant="secondary"
+                        onPress={() => router.push("/(tabs)/playlists")}
+                    />
+                </View>
+            </BaseForm>
+
+            {enviado && (
+                <>
+                    <StatusMessage texto="¡La playlist se importó y guardó correctamente!" />
+                    <ActionButton
+                        title="Volver al catálogo"
+                        variant="secondary"
+                        onPress={() => router.push("/(tabs)/playlists")}
+                    />
+                </>
+            )}
+
+            {error && <StatusMessage texto={`Error al importar la playlist:\n${error}`} />}
+        </>
+    );
+}
+
+
+========================================
+=== src\components\EditPlaylistForm.jsx ===
+========================================
+import { useContext, useEffect, useState } from "react";
+import { Text, TextInput, View } from "react-native";
+import { router, useLocalSearchParams } from "expo-router";
+import { AuthContext } from "../contexts/AuthContext";
+import { API_URL, parseJsonSafe } from "../services/api.js";
+import ActionButton from "./ActionButton";
+import BaseForm, { formStyles } from "./BaseForm";
+import StatusMessage from "./StatusMessage";
+import { colors } from "../theme/colors";
+
+const FORM_VACIO = {
+    nombre: "",
+    descripcion: "",
+    categoria: "",
+    playlistSpotifyUrl: "",
+};
+
+export default function EditPlaylistForm() {
+    const { id } = useLocalSearchParams();
+    const playlistId = Array.isArray(id) ? id[0] : id;
+    const { token, logout } = useContext(AuthContext);
+    const [enviado, setEnviado] = useState(false);
+    const [form, setForm] = useState(FORM_VACIO);
+    const [campoActivo, setCampoActivo] = useState(null);
+    const [cargando, setCargando] = useState(true);
+    const [enviando, setEnviando] = useState(false);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchPlaylist = async () => {
+            setCargando(true);
+            setError(null);
+            try {
+                const res = await fetch(`${API_URL}/api/playlists/${playlistId}`);
+                const data = await parseJsonSafe(res);
+                if (!res.ok) {
+                    throw new Error(data.message || "No se pudo cargar la playlist");
+                }
+                setForm({
+                    nombre: data.nombre || "",
+                    descripcion: data.descripcion || "",
+                    categoria: data.categoria || "",
+                    playlistSpotifyUrl: data.playlistSpotifyUrl || "",
+                });
+            } catch (err) {
+                console.error("Error al cargar la playlist:", err);
+                setError(err.message);
+            } finally {
+                setCargando(false);
+            }
+        };
+
+        fetchPlaylist();
+    }, [playlistId]);
+
+    const handleChange = (name, value) => {
+        setForm((actual) => ({
+            ...actual,
+            [name]: value,
+        }));
+    };
+
+    const handleSubmit = async () => {
+        setError(null);
+        setEnviado(false);
+
+        const nombre = form.nombre.trim();
+        const descripcion = form.descripcion.trim();
+        const categoria = form.categoria.trim();
+
+        if (!nombre) {
+            setError("El nombre es obligatorio");
+            return;
+        }
+        if (!categoria) {
+            setError("La categoría es obligatoria");
+            return;
+        }
+
+        setEnviando(true);
+        try {
+            const res = await fetch(`${API_URL}/api/playlists/${playlistId}`, {
+                method: "PUT",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ nombre, descripcion, categoria }),
+            });
+            if (res.status === 401) {
+                await logout();
+                return;
+            }
+            const data = await parseJsonSafe(res);
+            if (!res.ok) {
+                throw new Error(data.message || "No se pudo actualizar la playlist");
+            }
+            setEnviado(true);
+        } catch (err) {
+            console.error("Error al crear/modificar una playlist:", err);
+            setError(err.message);
+        } finally {
+            setEnviando(false);
+        }
+    };
+
+    return (
+        <>
+            <BaseForm>
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>Nombre</Text>
+                    <TextInput
+                        style={[formStyles.input, campoActivo === "nombre" && formStyles.inputFocused]}
+                        value={form.nombre}
+                        onChangeText={(value) => handleChange("nombre", value)}
+                        onFocus={() => setCampoActivo("nombre")}
+                        onBlur={() => setCampoActivo(null)}
+                        maxLength={120}
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>Descripción</Text>
+                    <TextInput
+                        style={[
+                            formStyles.input,
+                            formStyles.multiline,
+                            campoActivo === "descripcion" && formStyles.inputFocused,
+                        ]}
+                        value={form.descripcion}
+                        onChangeText={(value) => handleChange("descripcion", value)}
+                        onFocus={() => setCampoActivo("descripcion")}
+                        onBlur={() => setCampoActivo(null)}
+                        multiline
+                        maxLength={500}
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>Categoría</Text>
+                    <TextInput
+                        style={[formStyles.input, campoActivo === "categoria" && formStyles.inputFocused]}
+                        value={form.categoria}
+                        onChangeText={(value) => handleChange("categoria", value)}
+                        onFocus={() => setCampoActivo("categoria")}
+                        onBlur={() => setCampoActivo(null)}
+                        maxLength={60}
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <View style={formStyles.field}>
+                    <Text style={formStyles.label}>URL de Playlist en Spotify</Text>
+                    <TextInput
+                        style={[formStyles.input, formStyles.readonly]}
+                        value={form.playlistSpotifyUrl}
+                        editable={false}
+                        placeholderTextColor={colors.textMuted}
+                    />
+                </View>
+
+                <Text style={formStyles.helperText}>
+                    La URL no se puede modificar al editar. Para cambiar de playlist, creá una nueva
+                </Text>
+
+                <View style={formStyles.accionesFormulario}>
+                    <ActionButton
+                        title={
+                            cargando
+                                ? "Cargando playlist..."
+                                : enviando
+                                    ? "Guardando..."
+                                    : "Guardar Cambios"
+                        }
+                        disabled={cargando || enviando}
+                        onPress={handleSubmit}
+                    />
+                    <ActionButton
+                        title="Cancelar"
+                        variant="secondary"
+                        onPress={() => router.push("/(tabs)/playlists")}
+                    />
+                </View>
+            </BaseForm>
+
+            {enviado && (
+                <>
+                    <StatusMessage texto="¡La playlist se actualizó correctamente!" />
+                    <ActionButton
+                        title="Volver al catálogo"
+                        variant="secondary"
+                        onPress={() => router.push("/(tabs)/playlists")}
+                    />
+                </>
+            )}
+
+            {error && <StatusMessage texto={`Error al actualizar la playlist:\n${error}`} />}
+        </>
+    );
+}
+
+
+========================================
+=== src\components\Footer.jsx ===
+========================================
+import { StyleSheet, Text, View } from "react-native";
+import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
+
+export default function Footer() {
+    return (
+        <View style={styles.footer}>
+            <Text style={styles.title}>SpotiFAI · Música para descubrir</Text>
+            <Text style={styles.copy}>
+                © {new Date().getFullYear()} - Trabajo Práctico Final - Facultad de Informática - UNCo
+            </Text>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    footer: {
+        backgroundColor: colors.header,
+        borderTopColor: colors.border,
+        borderTopWidth: 1,
+        paddingHorizontal: 16,
+        paddingVertical: 14,
+        alignItems: "center",
+        gap: 4,
+    },
+    title: {
+        fontFamily: fonts.bodyBold,
+        color: colors.textMain,
+        fontSize: 13,
+        textAlign: "center",
+    },
+    copy: {
+        fontFamily: fonts.body,
+        color: colors.textMuted,
+        fontSize: 11,
+        textAlign: "center",
+    },
+});
+
+
+========================================
+=== src\components\PlaylistCard.jsx ===
+========================================
+import { useState } from "react";
+import { Image, Linking, StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
+import ActionButton from "./ActionButton";
+import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
+import { uiStyles } from "../theme/uiStyles";
+
+export default function PlaylistCard({ playlist }) {
+    const [imagenFallidaUrl, setImagenFallidaUrl] = useState(null);
+    const urlSpotify =
+        playlist.playlistSpotifyUrl ||
+        (playlist.idPlaylistSpotify ? `https://open.spotify.com/playlist/${playlist.idPlaylistSpotify}` : "");
+    const mostrarFallback = !playlist.imagenPlaylistUrl || imagenFallidaUrl === playlist.imagenPlaylistUrl;
+
+    const abrirEnSpotify = () => {
+        Linking.openURL(urlSpotify).catch((err) => {
+            console.error("No se pudo abrir Spotify:", err);
+        });
+    };
+
+    return (
+        <View style={styles.tarjetaPlaylist}>
+            <Image
+                source={
+                    mostrarFallback
+                        ? require("../../assets/img/not-found.jpg")
+                        : { uri: playlist.imagenPlaylistUrl }
+                }
+                accessibilityLabel={playlist.nombre}
+                style={styles.imagen}
+                onError={() => setImagenFallidaUrl(playlist.imagenPlaylistUrl)}
+            />
+            <Text style={[uiStyles.category, styles.categoriaPlaylist]}>{playlist.categoria}</Text>
+            <Text style={styles.nombre}>{playlist.nombre}</Text>
+            {!!playlist.descripcion && <Text style={styles.descripcion}>{playlist.descripcion}</Text>}
+            <View style={styles.accionesPlaylist}>
+                <ActionButton
+                    title="Ver canciones"
+                    onPress={() => router.push(`/playlists/${playlist._id}`)}
+                />
+                {!!urlSpotify && (
+                    <ActionButton
+                        title="Abrir en Spotify"
+                        variant="secondary"
+                        onPress={abrirEnSpotify}
+                    />
+                )}
+            </View>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    tarjetaPlaylist: {
+        backgroundColor: colors.surface,
+        borderColor: colors.border,
+        borderWidth: 1,
+        borderRadius: 14,
+        padding: 18,
+        gap: 10,
+    },
+    imagen: {
+        width: "100%",
+        aspectRatio: 1,
+        borderRadius: 10,
+        resizeMode: "cover",
+        backgroundColor: colors.surfaceElevated,
+    },
+    categoriaPlaylist: {
+        marginTop: 7,
+    },
+    nombre: {
+        fontFamily: fonts.titleBold,
+        fontSize: 20,
+        lineHeight: 25,
+        letterSpacing: -0.4,
+        color: colors.textMain,
+    },
+    descripcion: {
+        fontFamily: fonts.body,
+        fontSize: 14,
+        lineHeight: 21,
+        color: colors.textMain,
+    },
+    accionesPlaylist: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: 10,
+        marginTop: 6,
+        paddingTop: 10,
+    },
+});
+
+
+========================================
+=== src\components\PlaylistFeaturedCard.jsx ===
+========================================
+import { useState } from "react";
+import { Image, Linking, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { router } from "expo-router";
+import ActionButton from "./ActionButton";
+import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
+import { uiStyles } from "../theme/uiStyles";
+
+export default function PlaylistFeaturedCard({ playlist }) {
+    const { width } = useWindowDimensions();
+    const esAncha = width >= 520;
+    const [imagenFallidaUrl, setImagenFallidaUrl] = useState(null);
+
+    const urlSpotify =
+        playlist.playlistSpotifyUrl ||
+        (playlist.idPlaylistSpotify ? `https://open.spotify.com/playlist/${playlist.idPlaylistSpotify}` : "");
+    const mostrarFallback = !playlist.imagenPlaylistUrl || imagenFallidaUrl === playlist.imagenPlaylistUrl;
+
+    const abrirEnSpotify = () => {
+        Linking.openURL(urlSpotify).catch((err) => {
+            console.error("No se pudo abrir Spotify:", err);
+        });
+    };
+
+    return (
+        <View style={[styles.tarjetaPlaylistDestacada, esAncha && styles.tarjetaRow]}>
+            <Image
+                source={
+                    mostrarFallback
+                        ? require("../../assets/img/not-found.jpg")
+                        : { uri: playlist.imagenPlaylistUrl }
+                }
+                accessibilityLabel={`Portada de ${playlist.nombre}`}
+                style={[styles.destacadaImagen, esAncha && styles.destacadaImagenRow]}
+                onError={() => setImagenFallidaUrl(playlist.imagenPlaylistUrl)}
+            />
+
+            <View style={styles.destacadaInfo}>
+                <Text style={uiStyles.category}>{playlist.categoria}</Text>
+                <Text style={styles.destacadaNombre}>{playlist.nombre}</Text>
+                {!!playlist.descripcion && (
+                    <Text style={styles.destacadaDescripcion}>{playlist.descripcion}</Text>
+                )}
+                <Text style={styles.destacadaCantidad}>
+                    {playlist.cantidadCanciones ?? 0} canciones
+                </Text>
+
+                <View style={styles.destacadaAcciones}>
+                    <ActionButton
+                        title="Ver playlist"
+                        onPress={() => router.push(`/playlists/${playlist._id}`)}
+                    />
+                    {!!urlSpotify && (
+                        <ActionButton
+                            title="Abrir en Spotify"
+                            variant="secondary"
+                            onPress={abrirEnSpotify}
+                        />
+                    )}
+                </View>
+            </View>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    tarjetaPlaylistDestacada: {
+        width: "100%",
+        backgroundColor: colors.surface,
+        borderColor: colors.border,
+        borderWidth: 1,
+        borderRadius: 16,
+        padding: 20,
+        gap: 20,
+    },
+    tarjetaRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        padding: 24,
+        gap: 28,
+    },
+    destacadaImagen: {
+        width: "100%",
+        aspectRatio: 1,
+        borderRadius: 12,
+        resizeMode: "cover",
+        backgroundColor: colors.surfaceElevated,
+    },
+    destacadaImagenRow: {
+        width: 220,
+        height: 220,
+        aspectRatio: undefined,
+        flexShrink: 0,
+    },
+    destacadaInfo: {
+        alignItems: "flex-start",
+        gap: 8,
+        minWidth: 0,
+        flex: 1,
+    },
+    destacadaNombre: {
+        fontFamily: fonts.titleBold,
+        fontSize: 24,
+        lineHeight: 28,
+        letterSpacing: -0.48,
+        color: colors.textMain,
+    },
+    destacadaDescripcion: {
+        fontFamily: fonts.body,
+        fontSize: 14,
+        lineHeight: 21,
+        color: colors.textMuted,
+    },
+    destacadaCantidad: {
+        fontFamily: fonts.bodyMedium,
+        fontSize: 14,
+        color: colors.textMain,
+        marginTop: 2,
+    },
+    destacadaAcciones: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: 12,
+        marginTop: 8,
+    },
+});
+
+
+========================================
+=== src\components\StatusMessage.jsx ===
+========================================
+import { Text, View, StyleSheet } from "react-native";
+import { uiStyles } from "../theme/uiStyles";
+
+export default function StatusMessage({ texto }) {
+    return (
+        <View style={uiStyles.centeredSection}>
+            <Text style={[uiStyles.muted, styles.texto]}>{texto}</Text>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    texto: {
+        textAlign: "center",
+    },
+});
+
+========================================
+=== src\components\TrackCard.jsx ===
+========================================
+import { useState } from "react";
+import { Image, Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import ActionButton from "./ActionButton";
+import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
+
+export default function TrackCard({ track, esEstaCancion, reproduciendo, onTogglePlay }) {
+    const [imagenFallidaUrl, setImagenFallidaUrl] = useState(null);
+
+    const artistas = Array.isArray(track.artistas) ? track.artistas.join(", ") : "";
+    const anio = track.fechaLanzamiento?.slice(0, 4);
+    const albumTexto = track.nombreAlbum
+        ? `${track.nombreAlbum}${anio ? ` (${anio})` : ""}`
+        : anio
+            ? `(${anio})`
+            : "";
+    const mostrarFallback = !track.imagenAlbumUrl || imagenFallidaUrl === track.imagenAlbumUrl;
+
+    const abrirEnSpotify = () => {
+        Linking.openURL(track.cancionSpotifyUrl).catch((err) => {
+            console.error("No se pudo abrir Spotify:", err);
+        });
+    };
+
+    return (
+        <View style={[styles.tarjetaCancion, esEstaCancion && reproduciendo && styles.activa]}>
+            <View style={styles.columnaPlay}>
+                {track.previewUrl ? (
+                    <Pressable
+                        style={styles.botonPlayFila}
+                        onPress={() => onTogglePlay(track.previewUrl)}
+                        accessibilityRole="button"
+                        accessibilityLabel={esEstaCancion && reproduciendo ? "Pausa" : "Play"}
+                    >
+                        <Ionicons
+                            name={esEstaCancion && reproduciendo ? "pause" : "play"}
+                            size={18}
+                            color={colors.textMain}
+                        />
+                    </Pressable>
+                ) : (
+                    <Ionicons
+                        name="volume-mute-outline"
+                        size={18}
+                        color={colors.textMuted}
+                        accessibilityLabel="Sin Preview"
+                    />
+                )}
+            </View>
+
+            <Image
+                style={styles.portada}
+                source={
+                    mostrarFallback
+                        ? require("../../assets/img/not-found.jpg")
+                        : { uri: track.imagenAlbumUrl }
+                }
+                accessibilityLabel={track.nombreAlbum || track.titulo}
+                onError={() => {
+                    if (track.imagenAlbumUrl) setImagenFallidaUrl(track.imagenAlbumUrl);
+                }}
+            />
+
+            <View style={styles.infoCancion}>
+                <Text style={styles.tituloCancion} numberOfLines={1}>
+                    {track.titulo}
+                </Text>
+                <View style={styles.subtituloCancion}>
+                    {track.esExplicita && (
+                        <View style={styles.etiquetaExplicita} accessibilityLabel="Canción explícita">
+                            <Text style={styles.etiquetaExplicitaTexto}>E</Text>
+                        </View>
+                    )}
+                    <Text style={styles.artistaTexto} numberOfLines={1}>
+                        {artistas}
+                    </Text>
+                </View>
+                {!!albumTexto && (
+                    <Text style={styles.albumCancion} numberOfLines={1}>
+                        {albumTexto}
+                    </Text>
+                )}
+                {!!track.duracion && (
+                    <Text style={styles.duracionCancion} numberOfLines={1}>
+                        {track.duracion}
+                    </Text>
+                )}
+            </View>
+
+            <View style={styles.accionesCancion}>
+                {!!track.cancionSpotifyUrl && (
+                    <ActionButton
+                        title="Spotify"
+                        onPress={abrirEnSpotify}
+                        variant="primary"
+                        style={styles.botonSpotify}
+                        textStyle={styles.botonSpotifyTexto}
+                    />
+                )}
+            </View>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    tarjetaCancion: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8,
+        paddingVertical: 10,
+        paddingHorizontal: 10,
+        minHeight: 82,
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 10,
+    },
+    activa: {
+        backgroundColor: colors.surfaceElevated,
+        borderColor: colors.primaryHover,
+    },
+    columnaPlay: {
+        alignItems: "center",
+        justifyContent: "center",
+        width: 28,
+        height: 44,
+        flexShrink: 0,
+    },
+    botonPlayFila: {
+        width: "100%",
+        height: "100%",
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    portada: {
+        width: 52,
+        height: 52,
+        borderRadius: 6,
+        resizeMode: "cover",
+        backgroundColor: colors.surfaceElevated,
+        flexShrink: 0,
+    },
+    infoCancion: {
+        flex: 1,
+        minWidth: 0,
+        gap: 2,
+    },
+    tituloCancion: {
+        fontFamily: fonts.titleBold,
+        fontSize: 14,
+        lineHeight: 18,
+        color: colors.textMain,
+    },
+    subtituloCancion: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 5,
+        minWidth: 0,
+    },
+    artistaTexto: {
+        flex: 1,
+        minWidth: 0,
+        fontFamily: fonts.body,
+        fontSize: 12,
+        lineHeight: 16,
+        color: colors.textMuted,
+    },
+    albumCancion: {
+        fontFamily: fonts.body,
+        fontSize: 12,
+        lineHeight: 16,
+        color: colors.textMuted,
+    },
+    duracionCancion: {
+        fontFamily: fonts.body,
+        fontSize: 12,
+        lineHeight: 16,
+        color: colors.textMuted,
+        fontVariant: ["tabular-nums"],
+    },
+    etiquetaExplicita: {
+        width: 15,
+        height: 15,
+        flexShrink: 0,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "rgba(255, 255, 255, 0.12)",
+        borderRadius: 3,
+    },
+    etiquetaExplicitaTexto: {
+        fontFamily: fonts.bodyBold,
+        fontSize: 9,
+        lineHeight: 11,
+        color: colors.textMuted,
+    },
+    accionesCancion: {
+        alignItems: "center",
+        justifyContent: "flex-end",
+        flexShrink: 0,
+    },
+    botonSpotify: {
+        minHeight: 34,
+        paddingHorizontal: 12,
+    },
+    botonSpotifyTexto: {
+        fontSize: 11,
+        letterSpacing: 0.4,
+    },
+});
+
+
+========================================
+=== src\contexts\AuthContext.js ===
+========================================
+import { createContext } from 'react';
+
+export const AuthContext = createContext(null);
+
+
+========================================
+=== src\contexts\AuthProvider.jsx ===
+========================================
+import { useEffect, useState } from "react";
+import * as SecureStore from "expo-secure-store";
+import { jwtDecode } from "jwt-decode";
+import { AuthContext } from "./AuthContext";
+import { API_URL, parseJsonSafe } from "../services/api.js";
+
+const TOKEN_KEY = "authToken";
+
+export const AuthProvider = ({ children }) => {
+    const [currentUser, setCurrentUser] = useState(null);
+    const [token, setToken] = useState(null);
+    const [cargando, setCargando] = useState(true);
+
+    // Este efecto se ejecuta solo una vez, cuando la app carga.
+    useEffect(() => {
+        const checkAuth = async () => {
+            try {
+                const savedToken = await SecureStore.getItemAsync(TOKEN_KEY);
+                if (!savedToken) {
+                    setCargando(false);
+                    return;
+                }
+
+                const decodedUser = jwtDecode(savedToken);
+                // Comprobar si el token expiró
+                if (decodedUser.exp && decodedUser.exp * 1000 < Date.now()) {
+                    await SecureStore.deleteItemAsync(TOKEN_KEY);
+                    setCurrentUser(null);
+                    setToken(null);
+                    return;
+                }
+                // Si el token sigue vigente, restaurar la sesión
+                setToken(savedToken);
+                setCurrentUser(decodedUser);
+            } catch (error) {
+                await SecureStore.deleteItemAsync(TOKEN_KEY);
+                setCurrentUser(null);
+                setToken(null);
+                console.error("Error al restaurar la sesión:", error);
+            } finally {
+                setCargando(false);
+            }
+        };
+        checkAuth();
+    }, []);
+
+    async function login({ email, password }) {
+        const res = await fetch(`${API_URL}/api/users/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+        });
+        const data = await parseJsonSafe(res);
+        if (!res.ok) {
+            throw new Error(data.message || "No se pudo iniciar sesión");
+        }
+        await SecureStore.setItemAsync(TOKEN_KEY, data.token);
+        setToken(data.token);
+        setCurrentUser(data.user);
+    }
+
+    const logout = async () => {
+        await SecureStore.deleteItemAsync(TOKEN_KEY);
+        setToken(null);
+        setCurrentUser(null);
+    };
+
+    const value = { currentUser, token, cargando, login, logout };
+
+    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+};
+
+
+========================================
+=== src\contexts\PlayerContext.js ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\contexts\PlayerContext.jsx ===
+========================================
+[ARCHIVO VACIO]
+
+========================================
+=== src\services\api.js ===
+========================================
+const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+export const API_URL = envUrl ? envUrl.replace(/\/+$/, "") : "http://localhost:5000";
+
+export async function parseJsonSafe(res) {
+    const text = await res.text();
+    try {
+        return text ? JSON.parse(text) : {};
+    } catch {
+        return {};
+    }
+}
+
+
+========================================
+=== src\theme\colors.js ===
+========================================
+export const colors = {
+    /* --- Marca y acento --- */
+    primary: "#1db954",
+    primaryHover: "#1ed760",
+
+    /* --- Fondos y superficies --- */
+    background: "#121212",
+    surface: "#181818",
+    surfaceElevated: "#282828",
+    header: "#000000",
+
+    /* --- Botones y bordes --- */
+    button: "#2a2a2a",
+    buttonHover: "#3e3e3e",
+    border: "#282828",
+
+    /* --- Textos --- */
+    textMain: "#ffffff", 
+    textMuted: "#b3b3b3",
+    
+    /* --- Estados --- */
+    disabledBg: "#cccccc",
+    disabledText: "#ffffff",
+    statusBg: "#e5e7eb",
+    statusText: "#111111",
+    
+};
+
+========================================
+=== src\theme\fonts.js ===
+========================================
+export const fonts = {
+    body: "PlusJakartaSans_400Regular",
+    bodyMedium: "PlusJakartaSans_500Medium",
+    bodyBold: "PlusJakartaSans_700Bold",
+    titleSemiBold: "DMSans_600SemiBold",
+    titleBold: "DMSans_700Bold",
+};
+
+
+========================================
+=== src\theme\uiStyles.js ===
+========================================
+import { StyleSheet } from "react-native";
+import { fonts } from "./fonts";
+import { colors } from "./colors";
+
+export const uiStyles = StyleSheet.create({
+    
+    screen: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+    section: {
+        paddingHorizontal: 16,
+        paddingVertical: 20,
+        gap: 16,
+    },
+    centeredSection: {
+        alignItems: "center",
+        paddingHorizontal: 16,
+        paddingVertical: 20,
+        gap: 16,
+    },
+    body: {
+        fontFamily: fonts.body,
+        fontSize: 15,
+        lineHeight: 24,
+        color: colors.textMain,
+    },
+    title: {
+        fontFamily: fonts.titleBold,
+        fontSize: 26,
+        letterSpacing: -0.52,
+        color: colors.textMain,
+    },
+    subtitle: {
+        fontFamily: fonts.titleSemiBold,
+        fontSize: 18,
+        color: colors.textMain,
+    },
+    muted: {
+        fontFamily: fonts.body,
+        lineHeight: 21,
+        color: colors.textMuted,
+        fontSize: 14,
+    },
+    category: {
+        fontFamily: fonts.bodyBold,
+        fontSize: 13,
+        color: colors.primary,
+        fontWeight: "700",
+        textTransform: "uppercase",
+        letterSpacing: 0.8,
+    },
+    
+    
+    
+    
+});

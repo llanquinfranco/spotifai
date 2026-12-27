@@ -1,31 +1,25 @@
 {
-  "expo": {
-    "name": "SpotiFAI",
-    "slug": "spotifai",
-    "scheme": "spotifai",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
-    "plugins": [
-      "expo-router",
-      "expo-status-bar",
-      "expo-secure-store",
-      "expo-audio"
-    ]
-  }
+    "expo": {
+        "name": "SpotiFAI",
+        "slug": "spotifai",
+        "scheme": "spotifai",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "icon": "./assets/icons/iconofaigrande.png",
+        "userInterfaceStyle": "dark",
+        "ios": {
+            "supportsTablet": true
+        },
+        "android": {
+            "package": "com.spotifai.app",
+            "adaptiveIcon": {
+                "backgroundColor": "#121212",
+                "foregroundImage": "./assets/icons/iconofaigrande.png"
+            }
+        },
+        "web": {
+            "favicon": "./assets/icons/iconofaigrande.png"
+        },
+        "plugins": ["expo-router", "expo-status-bar", "expo-secure-store", "expo-audio", "expo-font", "expo-splash-screen"]
+    }
 }

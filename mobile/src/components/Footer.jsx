@@ -1,6 +1,6 @@
-import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { colors } from "../theme/colors";
+import { fonts } from "../theme/fonts";
 
 export default function Footer() {
     return (
@@ -24,12 +24,13 @@ const styles = StyleSheet.create({
         gap: 4,
     },
     title: {
+        fontFamily: fonts.bodyBold,
         color: colors.textMain,
         fontSize: 13,
-        fontWeight: "600",
         textAlign: "center",
     },
     copy: {
+        fontFamily: fonts.body,
         color: colors.textMuted,
         fontSize: 11,
         textAlign: "center",

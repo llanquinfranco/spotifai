@@ -1,5 +1,4 @@
 export const colors = {
-    
     /* --- Marca y acento --- */
     primary: "#1db954",
     primaryHover: "#1ed760",
