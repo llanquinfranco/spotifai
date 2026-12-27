@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { API_URL, parseJsonSafe } from "../services/api.js";
 import ActionButton from "./ActionButton";
 import BaseForm, { formStyles } from "./BaseForm";
 import StatusMessage from "./StatusMessage";
-import { colors } from "../theme/colors";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -12,21 +11,14 @@ export default function ContactForm() {
     const [error, setError] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const [enviado, setEnviado] = useState(false);
+    const [campoActivo, setCampoActivo] = useState(null);
     const [formData, setFormData] = useState({
         nombre: "",
         correo: "",
         mensaje: "",
     });
-    const timerRef = useRef(null);
 
-    useEffect(() => {
-        return () => {
-            if (timerRef.current) clearTimeout(timerRef.current);
-        };
-    }, []);
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
+    const handleChange = (name, value) => {
         setFormData((prevState) => ({
             ...prevState,
             [name]: value,
@@ -89,7 +81,6 @@ export default function ContactForm() {
                         onChangeText={(value) => handleChange("nombre", value)}
                         onFocus={() => setCampoActivo("nombre")}
                         onBlur={() => setCampoActivo(null)}
-                        placeholderTextColor={colors.textMuted}
                     />
                 </View>
 
@@ -104,7 +95,6 @@ export default function ContactForm() {
                         keyboardType="email-address"
                         autoCapitalize="none"
                         autoCorrect={false}
-                        placeholderTextColor={colors.textMuted}
                     />
                 </View>
 
@@ -121,7 +111,6 @@ export default function ContactForm() {
                         onFocus={() => setCampoActivo("mensaje")}
                         onBlur={() => setCampoActivo(null)}
                         multiline
-                        placeholderTextColor={colors.textMuted}
                     />
                 </View>
 

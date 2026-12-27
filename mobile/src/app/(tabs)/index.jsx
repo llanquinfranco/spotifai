@@ -16,6 +16,7 @@ import StatusMessage from "../../components/StatusMessage";
 import { colors } from "../../theme/colors";
 import { fonts } from "../../theme/fonts";
 import { uiStyles } from "../../theme/uiStyles";
+import Footer from "../../components/Footer";
 
 const funcionalidades = [
     {
@@ -135,6 +136,7 @@ export default function HomeScreen() {
                     </View>
                 ))}
             </View>
+            <Footer />
         </ScrollView>
     );
 }

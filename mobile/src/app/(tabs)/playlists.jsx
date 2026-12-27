@@ -5,6 +5,7 @@ import PlaylistCard from "../../components/PlaylistCard";
 import ActionButton from "../../components/ActionButton";
 import StatusMessage from "../../components/StatusMessage";
 import { uiStyles } from "../../theme/uiStyles";
+import Footer from "../../components/Footer";
 
 const PAGE_SIZE = 3;
 
@@ -73,24 +74,28 @@ export default function PlaylistsScreen() {
                 ) : null
             }
             ListFooterComponent={
-                <View style={styles.footer}>
-                    {cargando && playlists.length > 0 && (
-                        <StatusMessage texto="Cargando más playlists..." />
-                    )}
-                    {!error && hayMas && (
-                        <ActionButton
-                            title="Cargar más"
-                            onPress={cargarMas}
-                            disabled={cargando}
-                            style={styles.botonCargarMas}
-                        />
-                    )}
-                    {!error && !hayMas && playlists.length > 0 && (
-                        <StatusMessage texto="Ya viste todas las playlists" />
-                    )}
-                </View>
+                <>
+                    <View style={styles.footer}>
+                        {cargando && playlists.length > 0 && (
+                            <StatusMessage texto="Cargando más playlists..." />
+                        )}
+                        {!error && hayMas && (
+                            <ActionButton
+                                title="Cargar más"
+                                onPress={cargarMas}
+                                disabled={cargando}
+                                style={styles.botonCargarMas}
+                            />
+                        )}
+                        {!error && !hayMas && playlists.length > 0 && (
+                            <StatusMessage texto="Ya viste todas las playlists" />
+                        )}
+                    </View>
+                    <Footer />
+                </>
             }
         />
+        
     );
 }
 

@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../../theme/colors";
 import { fonts } from "../../theme/fonts";
 import { uiStyles } from "../../theme/uiStyles";
+import Footer from "../../components/Footer";
 
 const faqs = [
     {
@@ -77,6 +78,7 @@ export default function FaqScreen() {
                     </View>
                 );
             })}
+            <Footer />
         </ScrollView>
     );
 }

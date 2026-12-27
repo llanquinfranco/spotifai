@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { StyleSheet, View } from "react-native";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -11,14 +12,12 @@ import {
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { DMSans_600SemiBold, DMSans_700Bold } from "@expo-google-fonts/dm-sans";
 import { AuthProvider } from "../contexts/AuthProvider";
-import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
 import { colors } from "../theme/colors";
-import { fonts } from "../theme/fonts";
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-    
     const [fontsLoaded, fontError] = useFonts({
         PlusJakartaSans_400Regular,
         PlusJakartaSans_500Medium,
@@ -36,27 +35,34 @@ export default function RootLayout() {
     if (!fontsLoaded && !fontError) {
         return null;
     }
-    
+
     return (
         <SafeAreaProvider>
             <AuthProvider>
                 <StatusBar style="light" />
-                <Stack
-                    screenOptions={{
-                        headerStyle: { backgroundColor: colors.header },
-                        headerTintColor: colors.textMain,
-                        headerTitleStyle: { fontFamily: fonts.titleBold },
-                        contentStyle: { backgroundColor: colors.background },
-                    }}
-                >
-                    <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                    <Stack.Screen name="playlists" options={{ headerShown: false }} />
-                    <Stack.Screen name="admin" options={{ headerShown: false }} />
-                    <Stack.Screen name="login" options={{ title: "Ingresar" }} />
-                    <Stack.Screen name="+not-found" options={{ title: "Página no encontrada" }} />
-                </Stack>
-                <Footer />
+                <View style={styles.contenedor}>
+                    <Navbar />
+                    <Stack
+                        screenOptions={{
+                            headerShown: false,
+                            contentStyle: { backgroundColor: colors.background },
+                        }}
+                    >
+                        <Stack.Screen name="(tabs)" />
+                        <Stack.Screen name="playlists" />
+                        <Stack.Screen name="admin" />
+                        <Stack.Screen name="login" />
+                        <Stack.Screen name="+not-found" />
+                    </Stack>
+                </View>
             </AuthProvider>
         </SafeAreaProvider>
     );
 }
+
+const styles = StyleSheet.create({
+    contenedor: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+});
