@@ -47,47 +47,53 @@ export default function FaqScreen() {
     };
 
     return (
-        <ScrollView style={uiStyles.screen} contentContainerStyle={styles.contenedorFaq}>
-            <Text style={[uiStyles.title, styles.titulo]}>Preguntas Frecuentes</Text>
+        <ScrollView style={uiStyles.screen} contentContainerStyle={styles.scrollContenido}>
+            <View style={styles.contenedorFaq}>
+                <Text style={[uiStyles.title, styles.titulo]}>Preguntas Frecuentes</Text>
 
-            {faqs.map((item, index) => {
-                const estaActiva = abiertaIndex === index;
+                {faqs.map((item, index) => {
+                    const estaActiva = abiertaIndex === index;
 
-                return (
-                    <View key={item.pregunta} style={[styles.faq, estaActiva && styles.faqActiva]}>
-                        <Pressable
-                            style={styles.pregunta}
-                            onPress={() => handleToggle(index)}
-                            accessibilityRole="button"
-                            accessibilityState={{ expanded: estaActiva }}
-                        >
-                            <Text style={styles.preguntaTexto}>{item.pregunta}</Text>
-                            <Ionicons
-                                name="chevron-down"
-                                size={18}
-                                color={colors.primary}
-                                style={estaActiva ? styles.chevronRotado : null}
-                            />
-                        </Pressable>
+                    return (
+                        <View key={item.pregunta} style={[styles.faq, estaActiva && styles.faqActiva]}>
+                            <Pressable
+                                style={styles.pregunta}
+                                onPress={() => handleToggle(index)}
+                                accessibilityRole="button"
+                                accessibilityState={{ expanded: estaActiva }}
+                            >
+                                <Text style={styles.preguntaTexto}>{item.pregunta}</Text>
+                                <Ionicons
+                                    name="chevron-down"
+                                    size={18}
+                                    color={colors.primary}
+                                    style={estaActiva ? styles.chevronRotado : null}
+                                />
+                            </Pressable>
 
-                        {estaActiva && (
-                            <View style={styles.respuesta}>
-                                <Text style={styles.respuestaTexto}>{item.respuesta}</Text>
-                            </View>
-                        )}
-                    </View>
-                );
-            })}
+                            {estaActiva && (
+                                <View style={styles.respuesta}>
+                                    <Text style={styles.respuestaTexto}>{item.respuesta}</Text>
+                                </View>
+                            )}
+                        </View>
+                    );
+                })}
+            </View>
             <Footer />
         </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
+    scrollContenido: {
+        flexGrow: 1,
+    },
     contenedorFaq: {
+        flexGrow: 1,
         paddingHorizontal: 12,
         paddingTop: 20,
-        paddingBottom: 40,
+        paddingBottom: 28,
         gap: 14,
     },
     titulo: {

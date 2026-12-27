@@ -149,6 +149,7 @@ export default function PlaylistDetailScreen() {
                 data={canciones}
                 keyExtractor={(track, index) => String(track.idCancionSpotify || index)}
                 contentContainerStyle={styles.lista}
+                ListFooterComponentStyle={styles.footerContainer}
                 ItemSeparatorComponent={() => <View style={styles.separador} />}
                 ListHeaderComponent={
                     <View style={styles.cabecera}>
@@ -241,7 +242,9 @@ export default function PlaylistDetailScreen() {
                     <StatusMessage texto="Esta playlist todavía no tiene canciones" />
                 }
                 ListFooterComponent={
-                    <Footer />
+                    <View style={styles.footerApp}>
+                        <Footer />
+                    </View>
                 }
             />
         </View>
@@ -250,9 +253,10 @@ export default function PlaylistDetailScreen() {
 
 const styles = StyleSheet.create({
     lista: {
+        flexGrow: 1,
         paddingHorizontal: 16,
         paddingTop: 20,
-        paddingBottom: 40,
+        paddingBottom: 0,
     },
     cabecera: {
         gap: 16,
@@ -332,5 +336,13 @@ const styles = StyleSheet.create({
     },
     separador: {
         height: 8,
+    },
+    footerContainer: {
+        flexGrow: 1,
+        justifyContent: "flex-end",
+    },
+    footerApp: {
+        marginHorizontal: -16,
+        marginTop: 28,
     },
 });

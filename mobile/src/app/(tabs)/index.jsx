@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import {
     Image,
-    ImageBackground,
     RefreshControl,
     ScrollView,
     StyleSheet,
     Text,
     View,
+    useWindowDimensions,
 } from "react-native";
 import { router } from "expo-router";
 import { API_URL, parseJsonSafe } from "../../services/api.js";
@@ -20,23 +20,26 @@ import Footer from "../../components/Footer";
 
 const funcionalidades = [
     {
-        imagen: require("../../../assets/img/ss1.png"),
+        imagen: require("../../../assets/img/ss1.jpg"),
         descripcion: "Portada y recomendación de playlist en SpotiFAI",
         texto: "Descubrí una playlist distinta desde la portada y entrá directo a explorarla o abrirla en Spotify",
     },
     {
-        imagen: require("../../../assets/img/ss2.png"),
+        imagen: require("../../../assets/img/ss2.jpg"),
         descripcion: "Catálogo de playlists en SpotiFAI",
         texto: "Explorá playlists por categoría y encontrá tu próximo sonido, desde clásicos hasta lanzamientos recientes",
     },
     {
-        imagen: require("../../../assets/img/ss3.png"),
+        imagen: require("../../../assets/img/ss3.jpg"),
         descripcion: "Detalle de canciones en SpotiFAI",
         texto: "Conocé cada playlist: artistas, álbumes, duración y acceso rápido a Spotify en una vista ordenada",
     },
 ];
 
 export default function HomeScreen() {
+    const { width } = useWindowDimensions();
+    const heroHeight = width <= 500 ? Math.max(width, 360) : 420;
+
     const [playlist, setPlaylist] = useState(null);
     const [cargando, setCargando] = useState(true);
     const [refrescando, setRefrescando] = useState(false);
@@ -79,11 +82,12 @@ export default function HomeScreen() {
                 />
             }
         >
-            <ImageBackground
-                source={require("../../../assets/img/hero-banner.webp")}
-                style={styles.heroBanner}
-                resizeMode="cover"
-            >
+            <View style={[styles.heroBanner, { width, height: heroHeight }]}>
+                <Image
+                    source={require("../../../assets/img/hero-banner.webp")}
+                    style={[styles.heroImagen, { width, height: heroHeight }]}
+                    resizeMode="cover"
+                />
                 <View style={styles.heroOverlay}>
                     <View style={styles.heroContenido}>
                         <Text style={styles.heroTitulo}>Bienvenidos a SpotiFAI</Text>
@@ -98,7 +102,7 @@ export default function HomeScreen() {
                         />
                     </View>
                 </View>
-            </ImageBackground>
+            </View>
 
             <View style={styles.playlistDestacada}>
                 <View style={styles.cabeceraDestacada}>
@@ -127,39 +131,52 @@ export default function HomeScreen() {
                 <Text style={styles.subtituloSeccion}>Descubrí las funcionalidades</Text>
                 {funcionalidades.map((item) => (
                     <View key={item.descripcion} style={styles.captura}>
-                        <Image
-                            source={item.imagen}
-                            accessibilityLabel={item.descripcion}
-                            style={styles.capturaImagen}
-                        />
+                        <View style={styles.capturaMarco}>
+                            <Image
+                                source={item.imagen}
+                                accessibilityLabel={item.descripcion}
+                                style={styles.capturaImagen}
+                                resizeMode="contain"
+                            />
+                        </View>
                         <Text style={styles.capturaTexto}>{item.texto}</Text>
                     </View>
                 ))}
             </View>
-            <Footer />
+
+            <View style={styles.footerApp}>
+                <Footer />
+            </View>
         </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
     contenido: {
-        paddingBottom: 32,
+        flexGrow: 1,
+        paddingBottom: 0,
     },
     heroBanner: {
-        width: "100%",
-        minHeight: 300,
+        position: "relative",
         backgroundColor: colors.background,
+        overflow: "hidden",
+    },
+    heroImagen: {
+        position: "absolute",
+        top: 0,
+        left: 0,
     },
     heroOverlay: {
         flex: 1,
-        backgroundColor: "rgba(0, 0, 0, 0.72)",
+        zIndex: 1,
+        backgroundColor: "rgba(0, 0, 0, 0.65)",
         paddingHorizontal: 20,
-        paddingVertical: 32,
+        paddingVertical: 24,
         justifyContent: "center",
     },
     heroContenido: {
         alignItems: "flex-start",
-        gap: 18,
+        gap: 14,
     },
     heroTitulo: {
         fontFamily: fonts.titleBold,
@@ -208,12 +225,18 @@ const styles = StyleSheet.create({
         borderRadius: 16,
         padding: 16,
         gap: 14,
+        alignItems: "center",
+    },
+    capturaMarco: {
+        width: 200,
+        height: 400,
+        borderRadius: 12,
+        overflow: "hidden",
+        alignSelf: "center",
     },
     capturaImagen: {
-        width: "100%",
-        aspectRatio: 16 / 9,
-        borderRadius: 10,
-        resizeMode: "cover",
+        width: 200,
+        height: 400,
     },
     capturaTexto: {
         fontFamily: fonts.body,
@@ -221,5 +244,8 @@ const styles = StyleSheet.create({
         lineHeight: 21,
         color: colors.textMuted,
         textAlign: "center",
+    },
+    footerApp: {
+        marginTop: 28,
     },
 });

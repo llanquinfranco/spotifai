@@ -2,10 +2,9 @@ import { useEffect, useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { API_URL, parseJsonSafe } from "../../services/api.js";
 import PlaylistCard from "../../components/PlaylistCard";
-import ActionButton from "../../components/ActionButton";
 import StatusMessage from "../../components/StatusMessage";
-import { uiStyles } from "../../theme/uiStyles";
 import Footer from "../../components/Footer";
+import { uiStyles } from "../../theme/uiStyles";
 
 const PAGE_SIZE = 3;
 
@@ -49,6 +48,10 @@ export default function PlaylistsScreen() {
             setPaginaSolicitada(paginaCargada + 1);
         }
     }
+    
+    const mostrarMensajeFinal =
+        (cargando && playlists.length > 0) ||
+        (!error && !hayMas && playlists.length > 0);
 
     return (
         <FlatList
@@ -56,7 +59,10 @@ export default function PlaylistsScreen() {
             data={playlists}
             keyExtractor={(playlist) => playlist._id}
             contentContainerStyle={styles.contenido}
+            ListFooterComponentStyle={styles.footerContainer}
             ItemSeparatorComponent={() => <View style={styles.separador} />}
+            onEndReached={cargarMas}
+            onEndReachedThreshold={0.4}
             ListHeaderComponent={
                 <View style={styles.cabecera}>
                     <Text style={[uiStyles.title, styles.tituloCatalogo]}>Nuestras Playlists</Text>
@@ -75,35 +81,31 @@ export default function PlaylistsScreen() {
             }
             ListFooterComponent={
                 <>
-                    <View style={styles.footer}>
-                        {cargando && playlists.length > 0 && (
-                            <StatusMessage texto="Cargando más playlists..." />
-                        )}
-                        {!error && hayMas && (
-                            <ActionButton
-                                title="Cargar más"
-                                onPress={cargarMas}
-                                disabled={cargando}
-                                style={styles.botonCargarMas}
-                            />
-                        )}
-                        {!error && !hayMas && playlists.length > 0 && (
-                            <StatusMessage texto="Ya viste todas las playlists" />
-                        )}
+                    {mostrarMensajeFinal && (
+                        <View style={styles.footer}>
+                            {cargando && playlists.length > 0 && (
+                                <StatusMessage texto="Cargando más playlists..." />
+                            )}
+                            {!error && !hayMas && playlists.length > 0 && (
+                                <StatusMessage texto="Ya viste todas las playlists" />
+                            )}
+                        </View>
+                    )}
+                    <View style={styles.footerApp}>
+                        <Footer />
                     </View>
-                    <Footer />
                 </>
             }
         />
-        
     );
 }
 
 const styles = StyleSheet.create({
     contenido: {
+        flexGrow: 1,
         paddingHorizontal: 16,
         paddingTop: 24,
-        paddingBottom: 32,
+        paddingBottom: 0,
     },
     cabecera: {
         marginBottom: 20,
@@ -114,11 +116,16 @@ const styles = StyleSheet.create({
     separador: {
         height: 20,
     },
+    footerContainer: {
+        flexGrow: 1,
+        justifyContent: "flex-end",
+    },
     footer: {
         marginTop: 24,
         alignItems: "center",
     },
-    botonCargarMas: {
-        alignSelf: "center",
+    footerApp: {
+        marginHorizontal: -16,
+        marginTop: 28,
     },
 });

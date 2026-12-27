@@ -45,7 +45,7 @@ export const formStyles = StyleSheet.create({
         fontSize: 15,
     },
     inputFocused: {
-        borderColor: colors.textMain,
+        borderColor: colors.primary,
         backgroundColor: colors.surfaceElevated,
     },
     multiline: {

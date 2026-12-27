@@ -103,6 +103,7 @@ export default function MessagesScreen() {
             data={cargando ? [] : mensajesVisibles}
             keyExtractor={(mensaje) => mensaje._id}
             contentContainerStyle={styles.contenedorMensajes}
+            ListFooterComponentStyle={styles.footerContainer}
             ItemSeparatorComponent={() => <View style={styles.separador} />}
             ListHeaderComponent={
                 <View style={styles.cabeceraMensajes}>
@@ -197,7 +198,9 @@ export default function MessagesScreen() {
                 ) : null
             }
             ListFooterComponent={
-                <Footer />
+                <View style={styles.footerApp}>
+                    <Footer />
+                </View>
             }
         />
     );
@@ -205,9 +208,10 @@ export default function MessagesScreen() {
 
 const styles = StyleSheet.create({
     contenedorMensajes: {
+        flexGrow: 1,
         paddingHorizontal: 16,
         paddingTop: 24,
-        paddingBottom: 48,
+        paddingBottom: 0,
     },
     cabeceraMensajes: {
         gap: 16,
@@ -307,5 +311,13 @@ const styles = StyleSheet.create({
     },
     separador: {
         height: 14,
+    },
+    footerContainer: {
+        flexGrow: 1,
+        justifyContent: "flex-end",
+    },
+    footerApp: {
+        marginHorizontal: -16,
+        marginTop: 28,
     },
 });

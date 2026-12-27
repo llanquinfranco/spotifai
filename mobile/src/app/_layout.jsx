@@ -52,7 +52,6 @@ export default function RootLayout() {
                         <Stack.Screen name="playlists" />
                         <Stack.Screen name="admin" />
                         <Stack.Screen name="login" />
-                        <Stack.Screen name="+not-found" />
                     </Stack>
                 </View>
             </AuthProvider>

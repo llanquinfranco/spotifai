@@ -3,7 +3,6 @@ import { fonts } from "./fonts";
 import { colors } from "./colors";
 
 export const uiStyles = StyleSheet.create({
-    
     screen: {
         flex: 1,
         backgroundColor: colors.background,
@@ -46,12 +45,7 @@ export const uiStyles = StyleSheet.create({
         fontFamily: fonts.bodyBold,
         fontSize: 13,
         color: colors.primary,
-        fontWeight: "700",
         textTransform: "uppercase",
         letterSpacing: 0.8,
     },
-    
-    
-    
-    
 });
